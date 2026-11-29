@@ -7,7 +7,7 @@
    "name": "Onikan Originals",
    "region": "Global",
    "rightsBasis": "Own original content, produced and owned by Onikan Global Solutions LLC. See RIGHTS-REGISTER.md row: Onikan Originals (Tablets & Truth), CLEARED 2026-11-09.",
-   "streamUrl": "https://collecting-surname-remains-epinions.trycloudflare.com/originals/index.m3u8",
+   "streamUrl": "https://removed-nonprofit-compile-seminar.trycloudflare.com/originals/index.m3u8",
    "territories": []
   },
   {
@@ -17,7 +17,7 @@
    "name": "Franklin Onikan \u2014 Gods of the Clay Tablets",
    "region": "Authors",
    "rightsBasis": "Own original content: the book and its narration are owned by the author, Franklin Onikan, and Onikan Global Solutions LLC. See RIGHTS-REGISTER.md row: Franklin Onikan (author channel), CLEARED 2026-11-09.",
-   "streamUrl": "https://collecting-surname-remains-epinions.trycloudflare.com/gods/index.m3u8",
+   "streamUrl": "https://removed-nonprofit-compile-seminar.trycloudflare.com/gods/index.m3u8",
    "territories": []
   },
   {
@@ -27,7 +27,7 @@
    "name": "Franklin Onikan \u2014 Tablets & Truth Streams",
    "region": "Authors",
    "rightsBasis": "Own original content, produced and owned by Franklin Onikan and Onikan Global Solutions LLC. See RIGHTS-REGISTER.md row: Franklin Onikan (author channel), CLEARED 2026-11-09.",
-   "streamUrl": "https://collecting-surname-remains-epinions.trycloudflare.com/originals/index.m3u8",
+   "streamUrl": "https://removed-nonprofit-compile-seminar.trycloudflare.com/originals/index.m3u8",
    "territories": []
   },
   {
@@ -51,6 +51,6 @@
    "territories": []
   }
  ],
- "generatedNote": "Catalog for Global FAST TV (working title). RULE: a channel may appear here ONLY if its row in RIGHTS-REGISTER.md is CLEARED with cited evidence. Pending-license channels are never added. https://collecting-surname-remains-epinions.trycloudflare.com is substituted with the streaming base URL by tools/publish_catalog.py.",
- "version": 4
+ "generatedNote": "Catalog for Global FAST TV (working title). RULE: a channel may appear here ONLY if its row in RIGHTS-REGISTER.md is CLEARED with cited evidence. Pending-license channels are never added. https://removed-nonprofit-compile-seminar.trycloudflare.com is substituted with the streaming base URL by tools/publish_catalog.py.",
+ "version": 5
 }
