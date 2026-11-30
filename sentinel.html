@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Ledger: Check a Suspicious Message</title>
+<meta name="description" content="Paste a suspicious text, email, or call transcript and check it against the Sentinel Ledger of known scam patterns. Free, private, nothing you type leaves your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
+         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
+     line-height:1.15;margin:.2em 0 .3em}
+  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
+  .sub{color:var(--muted);max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+  .card.alt{background:var(--card2)}
+  textarea{width:100%;min-height:150px;background:#0E1220;color:var(--ink);
+           border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;resize:vertical}
+  select{background:#0E1220;color:var(--ink);border:1px solid var(--line);
+         border-radius:10px;padding:9px 10px;font:inherit}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{background:var(--steel);color:#fff;border:0;border-radius:12px;
+         padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:hover{filter:brightness(1.12)}
+  .verdict{display:none;border-radius:20px;padding:22px;margin-top:22px;border:1px solid var(--line)}
+  .verdict.show{display:block}
+  .band{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:.02em}
+  .LOW{background:#14312F} .ELEVATED{background:#2E2A17} .HIGH{background:#3A2115} .CRITICAL{background:#3D1620}
+  .why{margin:.6em 0 0 1.1em;padding:0}
+  .warn{white-space:pre-wrap;background:#0E1220;border:1px solid var(--line);
+        border-radius:14px;padding:16px;margin-top:14px}
+  .rec{color:var(--muted);font-size:.9rem;margin-top:12px;word-break:break-all}
+  .rec b{color:var(--ink)}
+  .fine{color:var(--muted);font-size:.92rem}
+  a{color:var(--teal)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--ink);background:#0E1220}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
+  <h1>Sentinel Ledger</h1>
+  <p class="sub">Scammers work from scripts, and scripts repeat. Sentinel Ledger keeps a
+  growing record of known scam patterns, the pressure tricks inside them, and checks a
+  message against that record in seconds. If a call, text, or email is frightening you
+  or rushing you, paste it here before you act on it.</p>
+
+  <div class="card">
+    <h2>Check a message</h2>
+    <p class="fine">Paste the text of a suspicious message, email, or what a caller said.
+    The check runs entirely in your browser. Nothing you type is sent anywhere or stored.</p>
+    <textarea id="msg" placeholder="Paste the message here..."></textarea>
+    <div class="row">
+      <label class="fine">It arrived as
+        <select id="channel">
+          <option>SMS</option><option>WhatsApp</option><option>email</option>
+          <option>call transcript</option><option>social media DM</option>
+        </select>
+      </label>
+      <button id="go">Check it</button>
+    </div>
+    <div class="row">
+      <span class="fine">Try an example:</span>
+      <button class="ghost ex" data-ex="bank">A frightening bank call</button>
+      <button class="ghost ex" data-ex="grandma">A family emergency call</button>
+      <button class="ghost ex" data-ex="benign">An ordinary family text</button>
+    </div>
+  </div>
+
+  <div id="out" class="verdict">
+    <div class="band" id="band"></div>
+    <div id="fam" style="margin-top:6px"></div>
+    <ul class="why" id="why"></ul>
+    <div class="warn" id="warn"></div>
+    <div class="rec" id="rec"></div>
+  </div>
+
+  <div class="card alt">
+    <h2>What this is, and what it is not</h2>
+    <p>Sentinel Ledger detects patterns and warns. It never blocks your money, never
+    holds your money, and never tells you whether to complete a payment. Every check
+    produces a <b>warning record</b>: a dated, tamper-evident note of what was checked,
+    what matched, and what warning was shown. In this public demonstration the record is
+    created in your browser session only. The full service keeps the same record on its
+    server, where banks and families can rely on it later.</p>
+    <p class="fine">The ledger is built from public sources: the US Federal Trade
+    Commission, the FBI Internet Crime Complaint Center, the Consumer Financial
+    Protection Bureau, and consumer protection agencies in the UK and Nigeria. It grows
+    as new scam patterns are published. A clean result is not a guarantee of safety.</p>
+  </div>
+
+  <p class="fine" style="margin-top:26px">Sentinel Ledger is a public demonstration by
+  Onikan Global Solutions LLC. If you are in the middle of a frightening call right now:
+  hang up, then call the institution on the number printed on your card, or call a
+  family member. Real help can wait. Pressure cannot, and that is the tell.</p>
+</div>
+<script>
+const SL_DATA = {"weights": {"urgency_deadline": 1, "authority_claim": 1, "too_good_return": 1, "emotional_hook": 1, "distress_claim": 1, "callback_instruction": 1, "job_hook": 1, "secrecy_instruction": 2, "threat": 2, "credential_request": 2, "fee_upfront": 2, "payment_rail_demand": 3, "remote_access_request": 3, "verification_code_request": 3, "isolation_move": 3, "money_movement_instruction": 3, "legal_process_claim": 1, "service_account_claim": 1, "mobile_money_context": 1, "courier_handoff": 2, "property_closing_context": 1, "toll_context": 1, "new_number_claim": 1}, "taxonomy": {"urgency_deadline": ["immediately", "right now", "within the hour", "within one hour", "today only", "before it's too late", "act now", "expires today", "in the next 24 hours", "within 30 minutes", "before the end of today", "time is running out"], "secrecy_instruction": ["do not tell", "don't tell", "keep this between us", "do not inform", "stay on the line", "do not hang up", "don't call the bank", "do not call the branch", "do not contact", "keep it confidential", "tell no one", "our little secret"], "payment_rail_demand": ["gift card", "gift cards", "bitcoin", "crypto", "wire transfer", "wire the money", "cash in an envelope", "gold bars", "gold bar", "atm deposit", "bitcoin atm", "zelle", "venmo", "cash app", "prepaid card", "steam card", "apple card", "google play card", "cryptocurrency", "usdt", "bank transfer"], "remote_access_request": ["anydesk", "teamviewer", "download this app", "screen share", "share your screen", "remote access", "ultraviewer", "zoho assist", "connect to your computer", "let me connect"], "authority_claim": ["irs", "social security", "fbi", "sheriff", "police department", "fraud department", "microsoft support", "amazon security", "medicare", "federal reserve", "customs", "immigration", "court officer", "efcc", "central bank", "hmrc", "action fraud"], "threat": ["arrested", "warrant", "lawsuit", "suspended", "shut off", "shutoff", "terminated", "legal action", "deport", "jail time", "criminal charges", "frozen", "seized", "prosecuted"], "verification_code_request": ["code we sent", "verification code", "read me the code", "six-digit code", "one-time code", "the code sent to your phone", "otp", "read back the code"], "isolation_move": ["don't trust the bank", "bank is involved", "employees are in on it", "move your money to a safe account", "safe account", "protected account", "safekeeping", "secure account", "protect your money", "for your protection"], "too_good_return": ["guaranteed return", "double your money", "risk-free profit", "guaranteed profit", "% monthly", "insider", "guaranteed income", "no risk", "returns of", "profit every day"], "emotional_hook": ["grandma", "grandpa", "it's me, your grandson", "it's me, your granddaughter", "i love you", "after my wife died", "after my husband died", "lonely", "you are the only one", "my soulmate"], "credential_request": ["social security number", "medicare number", "date of birth", "mother's maiden name", "your password", "pin number", "account number", "full card number", "card details", "bank details", "national identification number", "bank verification number"], "fee_upfront": ["processing fee", "pay a fee", "taxes and fees", "release fee", "clearance fee", "activation fee", "pay to unlock", "deposit to unlock", "unlock your earnings", "pay the courier fee", "small fee", "handling fee"], "money_movement_instruction": ["send the money back", "return the money", "deposit the check and send", "transfer the funds", "move the money", "withdraw the cash", "hand it to the courier", "give it to the courier", "hand over the cash", "buy gold", "purchase gold", "liquidate your", "send the balance", "forward the money"], "distress_claim": ["i've been arrested", "i am in jail", "i'm in jail", "in the hospital", "car accident", "i've been kidnapped", "in trouble", "please help me", "hurt in an accident", "i need bail"], "callback_instruction": ["call this number", "call us immediately at", "call the number below", "dial this number", "call now to", "call this toll-free"], "job_hook": ["simple tasks", "liking videos", "rate products", "product boosting", "app optimization", "earn daily", "work from your phone", "tasks each day", "commission for each", "like videos", "rating products"], "legal_process_claim": ["jury duty", "court summons", "a summons", "subpoena", "court date", "missed court", "bench warrant"], "service_account_claim": ["electric company", "power company", "utility company", "gas company", "water company", "your power will be", "your electricity will", "your service will be disconnected"], "mobile_money_context": ["pos wallet", "pos agent", "your terminal", "credit alert", "debit alert", "mobile money", "momo agent"], "courier_handoff": ["courier", "hand over the gold", "collect it from your home", "meet the courier", "a courier will"], "property_closing_context": ["title company", "wiring instructions", "escrow", "closing date", "down payment"], "toll_context": ["unpaid toll", "toll balance", "toll road", "license plate"], "new_number_claim": ["this is my new number", "my new number", "changed my number", "new phone number"]}, "families": [{"id": "SL-001", "family": "Government impersonation (IRS / SSA / law enforcement)", "signals": ["authority_claim", "threat", "urgency_deadline", "payment_rail_demand", "secrecy_instruction"]}, {"id": "SL-002", "family": "Tech support impersonation", "signals": ["authority_claim", "remote_access_request", "payment_rail_demand", "urgency_deadline", "callback_instruction"]}, {"id": "SL-003", "family": "Family emergency / grandparent scam (now AI voice-cloned)", "signals": ["emotional_hook", "distress_claim", "secrecy_instruction", "urgency_deadline", "payment_rail_demand", "money_movement_instruction"]}, {"id": "SL-004", "family": "Investment / pig-butchering (crypto)", "signals": ["too_good_return", "payment_rail_demand", "emotional_hook", "fee_upfront"]}, {"id": "SL-005", "family": "Bank fraud-department impersonation (APP core pattern)", "signals": ["authority_claim", "isolation_move", "verification_code_request", "secrecy_instruction", "urgency_deadline", "money_movement_instruction"]}, {"id": "SL-006", "family": "Romance scam pivoting to money", "signals": ["emotional_hook", "payment_rail_demand", "urgency_deadline", "distress_claim"]}, {"id": "SL-007", "family": "Utility shutoff threat", "signals": ["threat", "urgency_deadline", "payment_rail_demand", "service_account_claim"]}, {"id": "SL-008", "family": "Prize / lottery / sweepstakes", "signals": ["too_good_return", "payment_rail_demand", "secrecy_instruction", "fee_upfront"]}, {"id": "SL-009", "family": "Real-estate closing wire fraud (BEC)", "signals": ["payment_rail_demand", "secrecy_instruction", "urgency_deadline", "money_movement_instruction", "property_closing_context"]}, {"id": "SL-010", "family": "Medicare / health insurance impersonation", "signals": ["authority_claim", "threat", "urgency_deadline", "credential_request"]}, {"id": "SL-011", "family": "Bank smishing (fake fraud-alert text)", "signals": ["authority_claim", "callback_instruction", "urgency_deadline", "verification_code_request", "credential_request"]}, {"id": "SL-012", "family": "Delivery / package smishing (USPS and couriers)", "signals": ["fee_upfront", "credential_request", "urgency_deadline"]}, {"id": "SL-013", "family": "Unpaid toll smishing", "signals": ["fee_upfront", "threat", "urgency_deadline", "credential_request", "toll_context"]}, {"id": "SL-014", "family": "Task scam / gamified job scam", "signals": ["job_hook", "fee_upfront", "payment_rail_demand", "too_good_return"]}, {"id": "SL-015", "family": "Phantom Hacker (multi-persona chain)", "signals": ["authority_claim", "remote_access_request", "isolation_move", "money_movement_instruction", "secrecy_instruction", "payment_rail_demand"]}, {"id": "SL-016", "family": "Cash / gold courier 'safekeeping'", "signals": ["money_movement_instruction", "payment_rail_demand", "isolation_move", "secrecy_instruction", "authority_claim", "threat", "courier_handoff"]}, {"id": "SL-017", "family": "Jury duty / court warrant scam", "signals": ["authority_claim", "threat", "urgency_deadline", "payment_rail_demand", "secrecy_instruction", "legal_process_claim"]}, {"id": "SL-018", "family": "Immigration / deportation threat", "signals": ["authority_claim", "threat", "urgency_deadline", "payment_rail_demand", "secrecy_instruction"]}, {"id": "SL-019", "family": "Virtual kidnapping ransom", "signals": ["distress_claim", "urgency_deadline", "payment_rail_demand", "secrecy_instruction", "money_movement_instruction"]}, {"id": "SL-020", "family": "Fake check / overpayment (marketplace and mystery shopper)", "signals": ["money_movement_instruction", "payment_rail_demand", "urgency_deadline"]}, {"id": "SL-021", "family": "Rental listing deposit scam", "signals": ["payment_rail_demand", "urgency_deadline", "too_good_return", "fee_upfront"]}, {"id": "SL-022", "family": "Charity / disaster donation scam", "signals": ["urgency_deadline", "payment_rail_demand", "emotional_hook"]}, {"id": "SL-023", "family": "Student loan forgiveness / debt relief scam", "signals": ["fee_upfront", "credential_request", "urgency_deadline", "too_good_return"]}, {"id": "SL-024", "family": "Crypto recovery scam (fake recovery agent)", "signals": ["fee_upfront", "credential_request", "payment_rail_demand", "too_good_return"]}, {"id": "SL-025", "family": "Crypto ATM / QR payment scam", "signals": ["payment_rail_demand", "urgency_deadline", "authority_claim", "money_movement_instruction"]}, {"id": "SL-026", "family": "Mobile money agent fraud (fake alert / POS reversal)", "signals": ["money_movement_instruction", "urgency_deadline", "authority_claim", "distress_claim", "mobile_money_context"]}, {"id": "SL-027", "family": "WhatsApp 'new number' family impersonation and account hijack", "signals": ["emotional_hook", "urgency_deadline", "verification_code_request", "payment_rail_demand", "distress_claim", "new_number_claim"]}, {"id": "SL-028", "family": "Debt collector impersonation", "signals": ["threat", "urgency_deadline", "payment_rail_demand", "authority_claim"]}, {"id": "SL-029", "family": "Timeshare exit / resale scam", "signals": ["fee_upfront", "too_good_return", "urgency_deadline", "payment_rail_demand"]}, {"id": "SL-030", "family": "Home repair / storm-chaser deposit scam", "signals": ["fee_upfront", "urgency_deadline", "payment_rail_demand"]}, {"id": "SL-031", "family": "Payment-app reversal ('send it back') scam", "signals": ["money_movement_instruction", "distress_claim", "urgency_deadline", "payment_rail_demand"]}], "df": {"authority_claim": 12, "threat": 8, "urgency_deadline": 25, "payment_rail_demand": 24, "secrecy_instruction": 10, "remote_access_request": 2, "callback_instruction": 2, "emotional_hook": 5, "distress_claim": 6, "money_movement_instruction": 10, "too_good_return": 7, "fee_upfront": 10, "isolation_move": 3, "verification_code_request": 3, "service_account_claim": 1, "property_closing_context": 1, "credential_request": 6, "toll_context": 1, "job_hook": 1, "courier_handoff": 1, "legal_process_claim": 1, "mobile_money_context": 1, "new_number_claim": 1}, "warnings": {"bands": {"CRITICAL": {"body": "This message matches a scam pattern that has taken life savings from many people, almost word for word. Please stop and do nothing it asks. Hang up or close the message. Then call the institution using the number printed on your card or statement, or call a family member and tell them exactly what you were asked to do. Nothing bad happens if you stop and check. Real help can wait; this pressure cannot, and that is the tell.", "title": "STOP. This matches a dangerous scam pattern"}, "ELEVATED": {"body": "This message has a small number of signs that also appear in known scams. It may still be genuine. Before you act on it, take a minute: contact the person or company through a number or website you already trust, and talk it over with someone close to you. Real institutions can wait a day. Pressure to hurry is itself a warning sign.", "title": "Be careful: a couple of warning signs"}, "HIGH": {"body": "This message matches the pattern of a scam our ledger knows well. Please pause. Do not use any phone number, link, or instruction inside the message. Instead, call the institution using the number on your card, your statement, or its official website, and tell a family member or a friend what is happening. A real bank, company, or agency will never mind you checking.", "title": "Warning: this matches a known scam pattern"}, "LOW": {"body": "We checked this message against the Sentinel Ledger of known scam patterns and found none of the usual warning signs. That is not a guarantee of safety, and new scams appear every week. If anything about it feels off, you can always check first using a phone number or website you already trust, never one supplied inside the message itself.", "title": "No known scam patterns found"}}, "family_intro": "The pattern it most resembles is known as: ", "fence_line": "Sentinel Ledger only detects patterns and warns. It never blocks your money, never holds your money, and never tells you whether to complete a payment.", "signal_plain": {"authority_claim": "it claims to be a bank, a company, or the government", "callback_instruction": "it tells you to call a number it gives you", "courier_handoff": "it involves a courier collecting cash or valuables from you, which no real institution ever does", "credential_request": "it asks for personal numbers or passwords a real institution already has", "distress_claim": "it claims a loved one is in jail, in hospital, or in danger", "emotional_hook": "it pulls on family feelings or loneliness", "fee_upfront": "it asks you to pay a fee before you can receive money, work, or a prize", "isolation_move": "it tries to cut you off from your real bank or from people who could check the story", "job_hook": "it offers pay for simple phone tasks like liking videos or rating products", "legal_process_claim": "it uses court business, like jury duty or a summons, as the pressure", "mobile_money_context": "it plays on mobile money or POS agent routines, where fake alerts are a known trick", "money_movement_instruction": "it tells you to move, withdraw, hand over, or send back money in a specific way", "new_number_claim": "it claims a familiar person is writing from a new number, which you cannot yet trust", "payment_rail_demand": "it pushes payment by gift card, crypto, wire, cash, or a payment app, the ways scammers prefer because the money cannot be recovered", "property_closing_context": "it plays on a home closing, where last-minute wiring changes are a known fraud trick", "remote_access_request": "it asks to connect to your computer or phone screen", "secrecy_instruction": "it tells you to keep secrets or stay on the line", "service_account_claim": "it claims to speak for your utility or service provider", "threat": "it threatens arrest, lawsuits, or losing a service or benefit", "toll_context": "it plays on an unpaid toll, a pretext used to harvest card details", "too_good_return": "it promises returns or winnings that sound too good to be true", "urgency_deadline": "it pressures you to act right away, before you can think", "verification_code_request": "it asks you to read out a security code sent to your phone"}, "version": "1.0"}};
+
+/*SL-CORE-BEGIN*/
+function slEscapeRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function slScore(text, D){
+  const t = text.toLowerCase();
+  const hits = {};
+  for (const sig of Object.keys(D.taxonomy)){
+    const found = [];
+    for (const p of D.taxonomy[sig]){
+      const rx = new RegExp("(?<!\\w)" + slEscapeRe(p) + "(?!\\w)");
+      if (rx.test(t)) found.push(p);
+    }
+    if (found.length) hits[sig] = found;
+  }
+  let score = 0;
+  for (const s of Object.keys(hits)) score += D.weights[s];
+  const fams = [];
+  for (const fam of D.families){
+    const overlap = fam.signals.filter(s => s in hits);
+    if (overlap.length){
+      const distinctive = overlap.filter(s => (D.df[s]||99) <= 2).length;
+      fams.push({id: fam.id, family: fam.family, matched: overlap,
+        w: overlap.reduce((a,s)=>a+D.weights[s],0),
+        coverage: overlap.length / fam.signals.length,
+        rank: overlap.reduce((a,s)=>a+D.weights[s],0) + 3*distinctive});
+    }
+  }
+  fams.sort((a,b)=> (b.rank-a.rank) || (b.coverage-a.coverage) ||
+                    (b.matched.length-a.matched.length) || (a.id<b.id?-1:1));
+  let band = "LOW";
+  for (const [th,name] of [[9,"CRITICAL"],[6,"HIGH"],[3,"ELEVATED"],[0,"LOW"]]){
+    if (score >= th){ band = name; break; }
+  }
+  const control = ["secrecy_instruction","isolation_move","verification_code_request","threat"];
+  if (("payment_rail_demand" in hits) && control.some(s=>s in hits) &&
+      (band==="LOW"||band==="ELEVATED")) band = "HIGH";
+  const best = (fams.length && score>=3 && fams[0].matched.length>=2) ? fams[0] : null;
+  return {band, score, hits, family: best};
+}
+function slWarning(band, best, hits, D){
+  const spec = D.warnings.bands[band];
+  const lines = [spec.title];
+  if (best && (band==="HIGH"||band==="CRITICAL"))
+    lines.push(D.warnings.family_intro + best.family + ".");
+  const keys = Object.keys(hits);
+  if (keys.length && band!=="LOW"){
+    const reasons = keys.sort((a,b)=>D.weights[b]-D.weights[a]).slice(0,4)
+                        .map(s=>D.warnings.signal_plain[s]);
+    lines.push("Why this fired: " + reasons.join("; ") + ".");
+  }
+  lines.push(spec.body);
+  lines.push(D.warnings.fence_line);
+  return lines.join("\n\n");
+}
+/*SL-CORE-END*/
+
+
+const EXAMPLES = {
+  bank: "This is the fraud department at your bank. A hacker is inside your account and some of our own employees are in on it, so do not call the branch. Move your money to a safe account immediately to protect it, and read me the verification code we sent to your phone.",
+  grandma: "Grandma, it's me, your grandson. Please help me, I've been arrested after a car accident and I need bail money today. Don't tell Mom and Dad. Please wire the money to my lawyer right now and keep this between us.",
+  benign: "Hi Mom, Sunday dinner is at six. Can you bring the pie dish back? Also the library book sale is next weekend if you want to go with me."
+};
+let chainPrev = "GENESIS", chainCount = 0;
+async function sha256(s){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+document.querySelectorAll(".ex").forEach(b=>b.addEventListener("click",()=>{
+  document.getElementById("msg").value = EXAMPLES[b.dataset.ex];
+}));
+document.getElementById("go").addEventListener("click", async ()=>{
+  const text = document.getElementById("msg").value;
+  const channel = document.getElementById("channel").value;
+  const out = document.getElementById("out");
+  if (!text.trim()){ out.className = "verdict"; return; }
+  const r = slScore(text, SL_DATA);
+  const warning = slWarning(r.band, r.family, r.hits, SL_DATA);
+  const textHash = await sha256(text);
+  const warnHash = await sha256(warning);
+  const ts = new Date().toISOString();
+  const core = {ts_utc: ts, channel, text_sha256: textHash, risk_band: r.band,
+    score: r.score, family_id: r.family ? r.family.id : null,
+    signals: Object.keys(r.hits).sort(), warning_sha256: warnHash, prev_hash: chainPrev};
+  const canon = JSON.stringify(core, Object.keys(core).sort());
+  const recHash = await sha256(canon);
+  chainPrev = recHash; chainCount += 1;
+  const ref = "SL-WR-" + recHash.slice(0,12).toUpperCase();
+  out.className = "verdict show " + r.band;
+  document.getElementById("band").textContent =
+    {LOW:"LOW RISK", ELEVATED:"BE CAREFUL", HIGH:"HIGH RISK", CRITICAL:"CRITICAL RISK"}[r.band];
+  document.getElementById("fam").textContent = r.family
+    ? "Closest known pattern: " + r.family.family : "No single known pattern matched.";
+  const why = document.getElementById("why");
+  why.innerHTML = "";
+  for (const s of Object.keys(r.hits).sort((a,b)=>SL_DATA.weights[b]-SL_DATA.weights[a])){
+    const li = document.createElement("li");
+    li.textContent = SL_DATA.warnings.signal_plain[s] +
+      " (\"" + r.hits[s].slice(0,3).join("\", \"") + "\")";
+    why.appendChild(li);
+  }
+  document.getElementById("warn").textContent = warning;
+  document.getElementById("rec").innerHTML =
+    "Warning record <b>" + ref + "</b> &middot; " + ts +
+    " &middot; record hash " + recHash.slice(0,24) + "... &middot; kept in this browser session only";
+});
+</script>
+</body>
+</html>
