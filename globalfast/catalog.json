@@ -37,7 +37,7 @@
    "name": "Onikan Classics",
    "region": "Global",
    "rightsBasis": "United States public-domain films. Every title is individually CLEARED in RIGHTS-REGISTER.md (rows of 2026-11-28) with its public-domain basis and evidence cited: copyright notice omitted by the distributor (Night of the Living Dead), defective copyright notice (Charade), copyright not renewed (His Girl Friday, House on Haunted Hill, The Little Shop of Horrors, The Last Man on Earth, Gulliver's Travels), copyright term expired for pre-1931 publications (The General, Nosferatu, and The Gold Rush, 1925 version only).",
-   "streamUrl": "https://newsletter-matches-alan-power.trycloudflare.com/channel/1.m3u8",
+   "streamUrl": "https://frost-baths-spent-same.trycloudflare.com/channel/1.m3u8",
    "territories": []
   },
   {
@@ -47,10 +47,10 @@
    "name": "Onikan Originals Live",
    "region": "Global",
    "rightsBasis": "Own original content, produced and owned by Onikan Global Solutions LLC. See RIGHTS-REGISTER.md rows: Onikan Originals (Tablets & Truth), CLEARED 2026-11-09, and Onikan Originals Live (linear channel), CLEARED 2026-11-28.",
-   "streamUrl": "https://newsletter-matches-alan-power.trycloudflare.com/channel/2.m3u8",
+   "streamUrl": "https://frost-baths-spent-same.trycloudflare.com/channel/2.m3u8",
    "territories": []
   }
  ],
  "generatedNote": "Catalog for Global FAST TV (working title). RULE: a channel may appear here ONLY if its row in RIGHTS-REGISTER.md is CLEARED with cited evidence. Pending-license channels are never added. https://removed-nonprofit-compile-seminar.trycloudflare.com is substituted with the streaming base URL by tools/publish_catalog.py.",
- "version": 5
+ "version": 6
 }
