@@ -74,6 +74,10 @@
         <label class="inline"><input type="radio" name="whatsapp_onboard" value="No"> No</label>
         <label class="inline"><input type="radio" name="whatsapp_onboard" value="Maybe"> Maybe</label>
       </fieldset>
+      <div class="field" style="display:none" aria-hidden="true">
+        <span>Company website</span>
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off">
+      </div>
       <button type="submit" id="waitlist-btn" disabled>Join the waitlist</button>
       <div class="status" id="waitlist-status" role="status"></div>
     </form>
@@ -114,6 +118,10 @@
         <label class="inline"><input type="radio" name="q5" value="Yes"> Yes</label>
         <label class="inline"><input type="radio" name="q5" value="No"> No</label>
       </fieldset>
+      <div class="field" style="display:none" aria-hidden="true">
+        <span>Company website</span>
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off">
+      </div>
       <button type="submit" id="poll-btn" disabled>Vote</button>
       <div class="status" id="poll-status" role="status"></div>
     </form>
@@ -122,30 +130,79 @@
   <footer>No spam. One email when the naira key is live. Your answers are never sold.</footer>
 </main>
 <script>
-// Capture wiring point: set CAPTURE.kitFormId to the Kit form id for
-// NairaAPI and both forms activate. Until then the forms stay disabled
-// with an honest activating note rather than dropping a single answer.
-var CAPTURE = { kitFormId: "" };
+// Capture wiring: both forms POST as JSON to the same-origin capture
+// endpoint (a Cloudflare Worker on this zone, backed by a Durable Object
+// store). Route replaced 2026-11-30: the Kit form route died when the
+// house Kit trial ended behind a paid plan; this route is $0 end to end.
+var CAPTURE = { endpoint: "/nairaapi-capture" };
 (function () {
-  var msg = "Submissions are activating. Please check back shortly, nothing you type here is sent or stored yet.";
-  function arm(formId, btnId, statusId) {
+  function checked(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function checkedAll(form, name) {
+    var out = [];
+    var els = form.querySelectorAll('input[name="' + name + '"]:checked');
+    for (var i = 0; i < els.length; i++) out.push(els[i].value);
+    return out;
+  }
+  function field(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]');
+    return el ? el.value : "";
+  }
+  function arm(formId, btnId, statusId, formName, gather, successMsg) {
     var form = document.getElementById(formId);
     var btn = document.getElementById(btnId);
     var status = document.getElementById(statusId);
-    if (CAPTURE.kitFormId) { btn.disabled = false; return; }
+    btn.disabled = false;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      status.textContent = msg;
+      var fields = gather(form);
+      if (formName === "waitlist" && !fields.contact.trim()) {
+        status.textContent = "Please add an email or WhatsApp number so we can reach you when the naira key is live.";
+        status.style.display = "block";
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = "Sending...";
       status.style.display = "block";
-    });
-    btn.disabled = false;
-    btn.addEventListener("click", function () {
-      status.textContent = msg;
-      status.style.display = "block";
+      fetch(CAPTURE.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ form: formName, fields: fields })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("capture failed");
+        return r.json();
+      }).then(function () {
+        status.textContent = successMsg;
+        form.reset();
+        btn.disabled = false;
+      }).catch(function () {
+        status.textContent = "Something went wrong and your answer was not saved. Please try again.";
+        btn.disabled = false;
+      });
     });
   }
-  arm("waitlist-form", "waitlist-btn", "waitlist-status");
-  arm("poll-form", "poll-btn", "poll-status");
+  arm("waitlist-form", "waitlist-btn", "waitlist-status", "waitlist", function (form) {
+    return {
+      contact: field(form, "contact"),
+      models: checkedAll(form, "models"),
+      spend: checked(form, "spend"),
+      payment_friction: field(form, "payment_friction"),
+      whatsapp_onboard: checked(form, "whatsapp_onboard"),
+      company_website: field(form, "company_website")
+    };
+  }, "You are on the list. One email when the naira key is live.");
+  arm("poll-form", "poll-btn", "poll-status", "poll", function (form) {
+    return {
+      q1: checked(form, "q1"),
+      q2: checked(form, "q2"),
+      q3: checked(form, "q3"),
+      q4: checked(form, "q4"),
+      q5: checked(form, "q5"),
+      company_website: field(form, "company_website")
+    };
+  }, "Thanks. Your vote is counted.");
 })();
 </script>
 </body>
