@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of the Scam, Release 01: Sentinel Ledger</title>
+<meta name="description" content="Sentinel Ledger's first public dataset release: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
+         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
+     line-height:1.15;margin:.2em 0 .3em}
+  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
+  .sub{color:var(--muted);max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+  .card.alt{background:var(--card2)}
+  .fine{color:var(--muted);font-size:.92rem}
+  a{color:var(--teal)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--ink);background:#0E1220}
+  .stat{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.6rem;color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px}
+  .statbox{background:#0E1220;border:1px solid var(--line);border-radius:14px;padding:16px}
+  ol.findings{margin:.4em 0 0 1.2em;padding:0}
+  ol.findings li{margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
+  <h1>State of the Scam, Release 01</h1>
+  <p class="sub">State of the Scam, Release 01. Sentinel Ledger's pattern dataset, free to read
+  and build on: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a
+  public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory. The scams that empty
+  retirement accounts are not inventive. They run the same coercion structure under new
+  scripts, and that structure fits in one file. Banks in the UK now pay when they fail to stop
+  these transfers. The dataset is the layer that reads the scam itself, across the call, the
+  text, and the chat, before the money moves.</p>
+
+  <div class="card">
+    <h2>The numbers behind the release</h2>
+    <div class="stats">
+      <div class="statbox"><div class="stat">$2.4B</div>
+        <p class="fine">Reported fraud losses by Americans 60+ in 2024 (FTC), up from about
+        $600M in 2020. The FTC's true-cost estimate is $10.1B to $81.5B, because most victims
+        never report.</p></div>
+      <div class="statbox"><div class="stat">68%</div>
+        <p class="fine">Of the dollars lost by older adults sit in losses over $100,000:
+        the house-and-retirement losses.</p></div>
+      <div class="statbox"><div class="stat">&pound;85,000</div>
+        <p class="fine">Since Oct 7, 2024, UK banks must reimburse APP scam victims up to this
+        cap, split 50/50 between sending and receiving banks (UK PSR). The warning a customer
+        was shown is the legal instrument that decides who pays.</p></div>
+      <div class="statbox"><div class="stat">$946M / $2.4B</div>
+        <p class="fine">Precedent exits in this exact layer: Visa and Featurespace, $946M
+        (closed Dec 2024); Visa and BioCatch, $2.4B (agreed Aug 2026).</p></div>
+    </div>
+  </div>
+
+  <div class="card alt">
+    <h2>What the dataset is</h2>
+    <p>The machine-readable pattern ledger behind the Sentinel scorer, released as a public
+    good and a standard-setting move:</p>
+    <p><b>31 scam pattern families</b> (SL-001 to SL-031), each with channels, target, script
+    beats, signal classes, and a named public source (FTC, FBI IC3, CFPB, US Courts, USCIS,
+    state AGs, UK PSR / Action Fraud, EFCC, CBN, NCC).</p>
+    <p><b>23 coercion-signal classes</b>, the pressure structure underneath the scripts:</p>
+    <div class="chips">
+      <span class="chip">urgency_deadline</span><span class="chip">secrecy_instruction</span>
+      <span class="chip">payment_rail_demand</span><span class="chip">remote_access_request</span>
+      <span class="chip">authority_claim</span><span class="chip">threat</span>
+      <span class="chip">verification_code_request</span><span class="chip">isolation_move</span>
+      <span class="chip">too_good_return</span><span class="chip">emotional_hook</span>
+      <span class="chip">credential_request</span><span class="chip">fee_upfront</span>
+      <span class="chip">money_movement_instruction</span><span class="chip">distress_claim</span>
+      <span class="chip">callback_instruction</span><span class="chip">job_hook</span>
+      <span class="chip">legal_process_claim</span><span class="chip">service_account_claim</span>
+      <span class="chip">mobile_money_context</span><span class="chip">courier_handoff</span>
+      <span class="chip">property_closing_context</span><span class="chip">toll_context</span>
+      <span class="chip">new_number_claim</span>
+    </div>
+    <p style="margin-top:14px"><b>229 signal phrases</b> across the families, drawn from public
+    regulator typologies and advisories (FTC, FBI IC3, CFPB, UK, and Nigerian sources). No
+    victim data, no scraped private messages, no raw text from any real victim. It is the same
+    dataset the live scorer and the <a href="sentinel.html">public demo</a> run on.</p>
+  </div>
+
+  <div class="card">
+    <h2>Findings</h2>
+    <ol class="findings">
+      <li><b>The pattern set is small and stable.</b> 31 families cover the public typology
+      record across the US, UK, and Nigeria. Scammers innovate on scripts weekly, but the
+      coercion structure underneath (the 23 signal classes) barely moves. That stability is
+      the product thesis.</li>
+      <li><b>The combination is the tell.</b> No single phrase convicts; a payment-rail demand
+      plus a control move (secrecy, isolation, urgency) is the minimum shape of a live scam.
+      The scorer's combination floor (payment rail + control move = at least HIGH) is
+      published as part of the method.</li>
+      <li>Two families are anchored in Nigerian regulator advisories: SL-026 (mobile-money agent fraud), sourced from EFCC, CBN, and NCC, and SL-027 (WhatsApp new-number impersonation and account hijack), sourced from NCC alerts. The incumbents' datasets (Featurespace, BioCatch) are bank-session and transaction datasets; the cross-channel script layer for messaging-and-mobile-money markets is the open ground.</li>
+      <li><b>Shape proof, stated as shape proof.</b> The scorer was evaluated on 36 fixtures
+      (18 scam, 12 benign, 6 near-miss): 18/18 scam families matched, benign and near-miss
+      sets fully clean, zero false alarms above ELEVATED. This is a fixture proof, not field
+      accuracy; the held-out classifier test is still owed.</li>
+    </ol>
+  </div>
+
+  <div class="card alt">
+    <h2>Method</h2>
+    <p>Families and phrases come only from public regulator typologies and advisories, each
+    family naming its source in the ledger itself.</p>
+    <p>The warning record the scorer writes is hash-chained and stores hashes, never raw
+    text. A victim's words are not our data to keep.</p>
+    <p>Future releases cross-reference new public regulator reports against the 229 phrases
+    and report which phrases recur, which families gain phrases, and which new families
+    appear. Release 01 makes no recurrence claim it cannot back.</p>
+  </div>
+
+  <p class="fine" style="margin-top:26px">State of the Scam is published by Onikan Global
+  Solutions LLC as part of Sentinel Ledger. Try the dataset yourself:
+  <a href="sentinel.html">check a suspicious message</a> against the ledger, free, in your
+  browser.</p>
+</div>
+</body>
+</html>
