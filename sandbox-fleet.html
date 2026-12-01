@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SandFleet: Private Sandbox Fleet, Set Up and Managed</title>
+<meta name="theme-color" content="#121626">
+<link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
+<link rel="icon" type="image/png" href="assets/img/brand/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/brand/apple-touch-icon.png">
+<meta name="description" content="SandFleet installs a private, E2B-compatible sandbox fleet on your own hardware or cloud account, hardens it, proves the egress rules and credential vault, and manages it if you want. Fixed price setup by Onikan Global Solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
+         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
+     line-height:1.15;margin:.2em 0 .3em}
+  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
+  .sub{color:var(--muted);max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+  .card.alt{background:var(--card2)}
+  input[type="text"]{width:100%;background:#0E1220;color:var(--ink);
+           border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{background:var(--steel);color:#fff;border:0;border-radius:12px;
+         padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{filter:brightness(1.12)}
+  .buy{display:inline-block;background:var(--steel);color:#fff;border-radius:12px;
+       padding:10px 18px;font-weight:600;text-decoration:none;margin-top:8px}
+  .buy:hover{filter:brightness(1.12)}
+  .fine{color:var(--muted);font-size:.92rem}
+  a{color:var(--teal)}
+  ul{margin:.6em 0 0 1.1em;padding:0}
+  li{margin:.3em 0}
+  .grade{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+         border-radius:14px;padding:14px 16px;margin-top:10px;background:#0E1220}
+  .gname{font-family:Manrope,Inter,sans-serif;font-weight:900;letter-spacing:.03em;
+         border-radius:10px;padding:4px 12px;white-space:nowrap;font-size:.95rem}
+  .PASS{background:#14312F;color:#7BD8C4} .OK{background:#17324A;color:#8FC3EC}
+  .WATCH{background:#2E2A17;color:#E4CD7A} .CRITICAL{background:#3D1620;color:#F0939F}
+  .REVIEW{background:#232A45;color:#B9C4DA}
+  .price{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+         border-radius:14px;padding:16px;margin-top:10px;background:#0E1220}
+  .amt{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.5rem;white-space:nowrap}
+  .price p{margin:.2em 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
+  <h1>SandFleet</h1>
+  <p class="sub">We install a private, E2B-compatible sandbox fleet on your own
+  hardware or in your cloud account, harden it, prove the security pieces, and
+  manage it if you want. Your agents run code on machines you own, and your
+  code and keys stay off third-party clouds.</p>
+
+  <div class="card">
+    <h2>Start with a conversation</h2>
+    <p class="fine">Tell us what you run today and where you would want the
+    fleet to live. We will reply with whether your stack fits, what the setup
+    would involve, and the fixed price confirmed before any work begins.</p>
+    <div class="row">
+      <input type="text" id="setup" placeholder="e.g. Team of 6, E2B Pro today, two Linux servers in our office" aria-label="Your current setup">
+    </div>
+    <div class="row">
+      <button id="go">Request a setup conversation</button>
+      <span class="fine">Opens your email app, addressed to us. Nothing is sent until you press send.</span>
+    </div>
+    <p class="fine">Prefer to write directly? Email
+    <a href="mailto:contact@onikanglobal.com?subject=SandFleet%20setup%20inquiry">contact@onikanglobal.com</a>
+    and tell us about your stack.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>Why teams look at this</h2>
+    <ul>
+      <li>Hosted sandboxes bill by the second on the size you reserved, working
+      or idle. E2B's published rates are $0.0504 per vCPU-hour plus $0.0162 per
+      GiB-hour, so a default sandbox (2 vCPU, 4 GiB) costs $0.1656 for every
+      hour it exists, and Pro adds $150 a month before usage.</li>
+      <li>A team holding 10 default sandboxes through a 12-hour working day
+      pays about $437 a month in usage alone at those rates, plus the plan
+      fee. That arithmetic is E2B's own rate card, not our estimate.</li>
+      <li>Your agents' code, prompts, and API keys execute on the provider's
+      cloud by design. Some teams, and some of their customers, cannot accept
+      that.</li>
+      <li>Self-hosting the big platform yourself is real work: its own
+      maintainers describe it as needing more than a laptop, a cloud project,
+      an orchestrator, and a database before the first sandbox runs.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>What SandFleet is</h2>
+    <p>SandFleet is a setup and management service built on CubeSandbox, an
+    open-source sandbox platform released under the Apache 2.0 license. It
+    runs each sandbox as a hardware-isolated microVM and speaks the standard
+    E2B SDK, so code written for E2B points at your fleet with one
+    environment variable change. We sell our installation, hardening, and
+    management. We never sell you the open-source code, and we never host
+    your workloads on our machines.</p>
+    <p class="fine">We run this same platform on our own workstation. In our
+    bench, a fresh sandbox was ready in about two tenths of a second under
+    nested virtualization; the platform's bare-metal figure is under 60
+    milliseconds. Your mileage depends on your hardware, and we will tell
+    you what to expect before we install anything.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>What a setup includes</h2>
+    <ul>
+      <li><b>Install on your ground:</b> your Linux server, your Windows
+      workstation through WSL2, or a virtual machine in your own cloud
+      account.</li>
+      <li><b>Hardening:</b> the API and console bound to your private network
+      only, verified from outside before handover.</li>
+      <li><b>Egress rules, proven:</b> outbound access limited to what your
+      workloads need, tested live with an allowed request that succeeds and
+      a blocked one that fails.</li>
+      <li><b>Credential vault, proven:</b> your API keys held in the vault
+      and injected at the proxy, never written into sandbox code, proven
+      with a test secret first.</li>
+      <li><b>Starter templates:</b> the standard code interpreter template
+      plus up to two built from your own images.</li>
+      <li><b>Your code as the acceptance test:</b> your existing E2B SDK
+      code creates, runs, and destroys a sandbox on the new fleet before we
+      call the setup done.</li>
+      <li><b>A handover doc:</b> what was installed, where the configs and
+      keys live, and how to start, stop, update, and roll back, written for
+      your engineer.</li>
+    </ul>
+    <p class="fine">One fence we will state plainly: no workload of yours
+    runs on the fleet until the egress and vault proofs pass. If a setup
+    cannot pass them, we say so and we do not hand it over as done.</p>
+  </div>
+
+  <div class="card">
+    <h2>Who this is for</h2>
+    <p>Dev teams and AI shops paying for hosted agent sandboxes today,
+    typically on a Pro tier or above, who want their own capacity: agent
+    builders with steady sandbox volume, teams whose customers ask where
+    code executes, and shops with capable hardware already sitting in the
+    office or the cloud account. The buyer is the engineering lead or
+    founder who owns the sandbox bill.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>Pricing</h2>
+    <div class="price"><span class="amt">$299</span>
+      <p><b>Founding cohort setup.</b> The full setup below for the first 5
+      clients, in exchange for a testimonial and a case study.</p></div>
+    <div class="price"><span class="amt">$499</span>
+      <p><b>Private Sandbox Setup.</b> One fixed price per fleet: install,
+      hardening, egress rules, credential vault configuration, starter
+      templates, the acceptance test with your code, and the handover
+      doc.</p></div>
+    <div class="price"><span class="amt">$149/mo</span>
+      <p><b>Managed Care (optional).</b> Platform updates applied and
+      verified, scheduled health checks, template maintenance as your
+      images change, and incident response on the sandbox stack. Month to
+      month. Cancel any month and the fleet keeps running, because it is
+      yours.</p></div>
+    <p style="margin-top:16px">To start, email
+    <a href="mailto:contact@onikanglobal.com?subject=SandFleet%20setup%20inquiry">contact@onikanglobal.com</a>
+    with a line about your stack. We confirm the fixed price before any
+    work begins. No checkout, no obligation, and no capacity sold from our
+    machines, ever.</p>
+  </div>
+
+  <p class="fine" style="margin-top:28px">SandFleet is a service of Onikan Global
+  Solutions LLC, built on the open-source CubeSandbox platform (Apache 2.0).
+  Questions:
+  <a href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a>.</p>
+</div>
+<script>
+  document.getElementById('go').addEventListener('click', function () {
+    var d = document.getElementById('setup').value.trim();
+    var subject = 'SandFleet setup inquiry';
+    var body = 'We are interested in a SandFleet private sandbox setup.\n\n' +
+      'Our current setup: ' + (d || '(tell us here)') +
+      '\n\nPlease reply with whether our stack fits, what the setup would ' +
+      'involve, and the confirmed fixed price.';
+    window.location.href = 'mailto:contact@onikanglobal.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
