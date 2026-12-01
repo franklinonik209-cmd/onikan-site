@@ -2,103 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>State of the Scam, Release 01: Sentinel Ledger</title>
-<meta name="theme-color" content="#121626">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>State of the Scam, Release 01: Sentinel Ledger | Onikan Global Solutions LLC</title>
+<meta name="description" content="Sentinel Ledger's first public dataset release: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory.">
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/brand/apple-touch-icon.png">
-<meta name="description" content="Sentinel Ledger's first public dataset release: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#14213C">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://onikanglobal.com/state-of-the-scam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onikan Global Solutions LLC">
+<meta property="og:title" content="State of the Scam, Release 01: Sentinel Ledger | Onikan Global Solutions LLC">
+<meta property="og:description" content="Sentinel Ledger's first public dataset release: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory.">
+<meta property="og:url" content="https://onikanglobal.com/state-of-the-scam.html">
+<meta property="og:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Onikan Global Solutions LLC: The record, made accessible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="State of the Scam, Release 01: Sentinel Ledger | Onikan Global Solutions LLC">
+<meta name="twitter:description" content="Sentinel Ledger's first public dataset release: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory.">
+<meta name="twitter:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
 <style>
-  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
-         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
-     line-height:1.15;margin:.2em 0 .3em}
-  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
-  .sub{color:var(--muted);max-width:62ch}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
-  .card.alt{background:var(--card2)}
-  .fine{color:var(--muted);font-size:.92rem}
-  a{color:var(--teal)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--ink);background:#0E1220}
-  .stat{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.6rem;color:var(--ink)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px}
-  .statbox{background:#0E1220;border:1px solid var(--line);border-radius:14px;padding:16px}
-  ol.findings{margin:.4em 0 0 1.2em;padding:0}
-  ol.findings li{margin-bottom:14px}
+  /* State of the Scam page only: the stat ledger and the signal chips,
+     in the house dialect. Shared styles stay in css/styles.css. */
+  .stat-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem 2rem; }
+  @media (min-width: 48em) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+  .stat-box { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .stat-num { font-family: var(--serif); font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--ink); }
+  .stat-box p { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
+  .sig-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; padding: 0; list-style: none; }
+  .sig-chips li {
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem;
+    font-size: 0.86rem; background: var(--cream); color: var(--ink);
+  }
+  ol.findings { margin: 0.4em 0 0 1.2em; padding: 0; max-width: 53.75rem; }
+  ol.findings li { margin-bottom: 1rem; }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-<div class="wrap">
-  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
-  <h1>State of the Scam, Release 01</h1>
-  <p class="sub">State of the Scam, Release 01. Sentinel Ledger's pattern dataset, free to read
-  and build on: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a
-  public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory. The scams that empty
-  retirement accounts are not inventive. They run the same coercion structure under new
-  scripts, and that structure fits in one file. Banks in the UK now pay when they fail to stop
-  these transfers. The dataset is the layer that reads the scam itself, across the call, the
-  text, and the chat, before the money moves.</p>
+<body class="has-bar band-page">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="card">
-    <h2>The numbers behind the release</h2>
-    <div class="stats">
-      <div class="statbox"><div class="stat">$2.4B</div>
-        <p class="fine">Reported fraud losses by Americans 60+ in 2024 (FTC), up from about
-        $600M in 2020. The FTC's true-cost estimate is $10.1B to $81.5B, because most victims
-        never report.</p></div>
-      <div class="statbox"><div class="stat">68%</div>
-        <p class="fine">Of the dollars lost by older adults sit in losses over $100,000:
-        the house-and-retirement losses.</p></div>
-      <div class="statbox"><div class="stat">&pound;85,000</div>
-        <p class="fine">Since Oct 7, 2024, UK banks must reimburse APP scam victims up to this
-        cap, split 50/50 between sending and receiving banks (UK PSR). The warning a customer
-        was shown is the legal instrument that decides who pays.</p></div>
-      <div class="statbox"><div class="stat">$946M / $2.4B</div>
-        <p class="fine">Precedent exits in this exact layer: Visa and Featurespace, $946M
-        (closed Dec 2024); Visa and BioCatch, $2.4B (agreed Aug 2026).</p></div>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="Onikan Global Solutions LLC, home">
+      <img class="brand-dark" src="assets/img/brand/logo-horizontal.webp" width="624" height="245" decoding="async" alt="Onikan Global Solutions LLC">
+      <img class="brand-light" src="assets/img/brand/logo-mono-white.webp" width="624" height="245" alt="" aria-hidden="true" decoding="async">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="https://onikan-global.printify.me/" target="_blank" rel="noopener">Merch</a>
+      <a href="https://payhip.com/TabletsTruth" target="_blank" rel="noopener">Workbooks</a>
+      <a href="https://www.youtube.com/@tabletsandtruthofficial" target="_blank" rel="noopener">Channels</a>
+      <a href="reading-room.html">Reading Room</a>
+      <a href="apps.html">Apps &amp; Software</a>
+      <a href="services.html">Services</a>
+      <a href="ownvoice.html">OwnVoice</a>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-haspopup="true" aria-expanded="false">Products</button>
+        <div class="nav-group-menu">
+          <a href="keysweep.html">KeySweep</a>
+          <a href="sentinel.html">Sentinel</a>
+          <a href="state-of-the-scam.html" aria-current="page">State of the Scam</a>
+          <a href="nairaapi.html">NairaAPI</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-band">
+    <picture class="band-media" aria-hidden="true"><source type="image/webp" srcset="assets/img/reading-room/ep16/uballissu-seal-480.webp 480w, assets/img/reading-room/ep16/uballissu-seal.webp 1080w" sizes="100vw"><img src="assets/img/reading-room/ep16/uballissu-seal.jpg" srcset="assets/img/reading-room/ep16/uballissu-seal-480.jpg 480w, assets/img/reading-room/ep16/uballissu-seal.jpg 1080w" sizes="100vw" alt="" width="1080" height="682" fetchpriority="high" decoding="async"></picture>
+    <div class="wrap band-in">
+      <p class="band-crumb"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">&rarr;</span> <span>State of the Scam</span></p>
+      <h1>State of the Scam</h1>
     </div>
+    <p class="band-credit">Cylinder seal of Uballissu-Marduk. Metropolitan Museum of Art, Open Access. License: CC0.</p>
   </div>
 
-  <div class="card alt">
-    <h2>What the dataset is</h2>
+  <section class="section wrap" aria-labelledby="scam-h">
+    <p class="kicker">Sentinel Ledger &middot; Dataset release</p>
+    <h2 id="scam-h">State of the Scam, Release 01</h2>
+    <p>State of the Scam, Release 01. Sentinel Ledger's pattern dataset, free to read
+    and build on: 31 scam families, 23 coercion signals, 229 phrases, every family sourced to a
+    public FTC, FBI IC3, CFPB, UK, or Nigerian regulator advisory. The scams that empty
+    retirement accounts are not inventive. They run the same coercion structure under new
+    scripts, and that structure fits in one file. Banks in the UK now pay when they fail to stop
+    these transfers. The dataset is the layer that reads the scam itself, across the call, the
+    text, and the chat, before the money moves.</p>
+  </section>
+
+  <section class="section wrap" style="padding-top:0" aria-labelledby="numbers-h">
+    <div class="section-head">
+      <p class="kicker">The stakes</p>
+      <h2 id="numbers-h">The numbers behind the release</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-num">$2.4B</div>
+        <p>Reported fraud losses by Americans 60+ in 2024 (FTC), up from about
+        $600M in 2020. The FTC's true-cost estimate is $10.1B to $81.5B, because most victims
+        never report.</p></div>
+      <div class="stat-box"><div class="stat-num">68%</div>
+        <p>Of the dollars lost by older adults sit in losses over $100,000:
+        the house-and-retirement losses.</p></div>
+      <div class="stat-box"><div class="stat-num">&pound;85,000</div>
+        <p>Since Oct 7, 2024, UK banks must reimburse APP scam victims up to this
+        cap, split 50/50 between sending and receiving banks (UK PSR). The warning a customer
+        was shown is the legal instrument that decides who pays.</p></div>
+      <div class="stat-box"><div class="stat-num">$946M / $2.4B</div>
+        <p>Precedent exits in this exact layer: Visa and Featurespace, $946M
+        (closed Dec 2024); Visa and BioCatch, $2.4B (agreed Aug 2026).</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0" aria-labelledby="dataset-h">
+    <p class="kicker">The dataset</p>
+    <h2 id="dataset-h">What the dataset is</h2>
     <p>The machine-readable pattern ledger behind the Sentinel scorer, released as a public
     good and a standard-setting move:</p>
     <p><b>31 scam pattern families</b> (SL-001 to SL-031), each with channels, target, script
     beats, signal classes, and a named public source (FTC, FBI IC3, CFPB, US Courts, USCIS,
     state AGs, UK PSR / Action Fraud, EFCC, CBN, NCC).</p>
     <p><b>23 coercion-signal classes</b>, the pressure structure underneath the scripts:</p>
-    <div class="chips">
-      <span class="chip">urgency_deadline</span><span class="chip">secrecy_instruction</span>
-      <span class="chip">payment_rail_demand</span><span class="chip">remote_access_request</span>
-      <span class="chip">authority_claim</span><span class="chip">threat</span>
-      <span class="chip">verification_code_request</span><span class="chip">isolation_move</span>
-      <span class="chip">too_good_return</span><span class="chip">emotional_hook</span>
-      <span class="chip">credential_request</span><span class="chip">fee_upfront</span>
-      <span class="chip">money_movement_instruction</span><span class="chip">distress_claim</span>
-      <span class="chip">callback_instruction</span><span class="chip">job_hook</span>
-      <span class="chip">legal_process_claim</span><span class="chip">service_account_claim</span>
-      <span class="chip">mobile_money_context</span><span class="chip">courier_handoff</span>
-      <span class="chip">property_closing_context</span><span class="chip">toll_context</span>
-      <span class="chip">new_number_claim</span>
-    </div>
-    <p style="margin-top:14px"><b>229 signal phrases</b> across the families, drawn from public
+    <ul class="sig-chips">
+        <li>urgency_deadline</li>
+        <li>secrecy_instruction</li>
+        <li>payment_rail_demand</li>
+        <li>remote_access_request</li>
+        <li>authority_claim</li>
+        <li>threat</li>
+        <li>verification_code_request</li>
+        <li>isolation_move</li>
+        <li>too_good_return</li>
+        <li>emotional_hook</li>
+        <li>credential_request</li>
+        <li>fee_upfront</li>
+        <li>money_movement_instruction</li>
+        <li>distress_claim</li>
+        <li>callback_instruction</li>
+        <li>job_hook</li>
+        <li>legal_process_claim</li>
+        <li>service_account_claim</li>
+        <li>mobile_money_context</li>
+        <li>courier_handoff</li>
+        <li>property_closing_context</li>
+        <li>toll_context</li>
+        <li>new_number_claim</li>
+    </ul>
+    <p><b>229 signal phrases</b> across the families, drawn from public
     regulator typologies and advisories (FTC, FBI IC3, CFPB, UK, and Nigerian sources). No
     victim data, no scraped private messages, no raw text from any real victim. It is the same
     dataset the live scorer and the <a href="sentinel.html">public demo</a> run on.</p>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2>Findings</h2>
+  <section class="section wrap" style="padding-top:0" aria-labelledby="findings-h">
+    <p class="kicker">Findings</p>
+    <h2 id="findings-h">Findings</h2>
     <ol class="findings">
       <li><b>The pattern set is small and stable.</b> 31 families cover the public typology
       record across the US, UK, and Nigeria. Scammers innovate on scripts weekly, but the
@@ -114,23 +185,78 @@
       sets fully clean, zero false alarms above ELEVATED. This is a fixture proof, not field
       accuracy; the held-out classifier test is still owed.</li>
     </ol>
-  </div>
+  </section>
 
-  <div class="card alt">
-    <h2>Method</h2>
-    <p>Families and phrases come only from public regulator typologies and advisories, each
-    family naming its source in the ledger itself.</p>
-    <p>The warning record the scorer writes is hash-chained and stores hashes, never raw
-    text. A victim's words are not our data to keep.</p>
-    <p>Future releases cross-reference new public regulator reports against the 229 phrases
-    and report which phrases recur, which families gain phrases, and which new families
-    appear. Release 01 makes no recurrence claim it cannot back.</p>
-  </div>
+  <section class="section wrap" style="padding-top:0" aria-labelledby="method-h">
+    <div class="section-head">
+      <p class="kicker">Method</p>
+      <h2 id="method-h">Method</h2>
+    </div>
+    <div class="grid cols-3">
+      <article class="card reveal">
+        <p>Families and phrases come only from public regulator typologies and advisories, each
+        family naming its source in the ledger itself.</p>
+      </article>
+      <article class="card reveal">
+        <p>The warning record the scorer writes is hash-chained and stores hashes, never raw
+        text. A victim's words are not our data to keep.</p>
+      </article>
+      <article class="card reveal">
+        <p>Future releases cross-reference new public regulator reports against the 229 phrases
+        and report which phrases recur, which families gain phrases, and which new families
+        appear. Release 01 makes no recurrence claim it cannot back.</p>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:2.5rem">State of the Scam is published by Onikan Global
+    Solutions LLC as part of Sentinel Ledger. Try the dataset yourself:
+    <a href="sentinel.html">check a suspicious message</a> against the ledger, free, in your
+    browser.</p>
+  </section>
+</main>
 
-  <p class="fine" style="margin-top:26px">State of the Scam is published by Onikan Global
-  Solutions LLC as part of Sentinel Ledger. Try the dataset yourself:
-  <a href="sentinel.html">check a suspicious message</a> against the ledger, free, in your
-  browser.</p>
-</div>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <img src="assets/img/brand/logo-mono-white.webp" width="624" height="245" loading="lazy" decoding="async" alt="Onikan Global Solutions LLC">
+    <img class="seal-foot" src="assets/img/brand/anzu-seal-240.webp" width="240" height="240" loading="lazy" decoding="async" alt="The Anzu, house emblem of Onikan Global Solutions LLC">
+    <p class="fine">Onikan Global Solutions LLC &middot; Pennsylvania</p>
+    <p class="fine">Contact: <a class="foot-mail" href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a></p>
+    <p class="fine">Research &amp; collaboration: <a class="foot-mail" href="mailto:research@onikanglobal.com">research@onikanglobal.com</a></p>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="reading-room.html">Reading Room</a>
+      <a href="apps.html">Apps &amp; Software</a>
+      <a href="ownvoice.html">OwnVoice Studio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="rights.html">Rights &amp; Licensing</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="ch-label">Products</p>
+    <nav aria-label="Products">
+      <a href="keysweep.html">KeySweep</a>
+      <a href="sentinel.html">Sentinel</a>
+      <a href="state-of-the-scam.html">State of the Scam</a>
+      <a href="nairaapi.html">NairaAPI</a>
+    </nav>
+    <p class="ch-label">Channels &amp; store</p>
+    <nav aria-label="Channels">
+      <a href="https://www.youtube.com/@tabletsandtruthofficial" rel="noopener">Tablets &amp; Truth on YouTube</a>
+      <a href="https://www.youtube.com/@forbiddenshelfbooks" rel="noopener">The Forbidden Shelf on YouTube</a>
+      <a href="https://open.spotify.com/show/12FZmmXES4H31LW6BMjgOz" rel="noopener">Tablets &amp; Truth on Spotify</a>
+      <a href="https://open.spotify.com/show/5PkBLEIsVaYYyw4GdgaJxk" rel="noopener">The Descent of the Watchers on Spotify</a>
+      <a href="https://payhip.com/TabletsTruth" rel="noopener">Payhip store</a>
+    </nav>
+    <p class="fine">&copy; <span data-year>2026</span> Onikan Global Solutions LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="books.html">Browse the books</a>
+  <a href="mailto:contact@onikanglobal.com">Write to us</a>
+</nav>
+
+<script src="js/main.js"></script>
+
 </body>
 </html>
