@@ -182,6 +182,70 @@ html.js .band-page .site-header:not(.solid) .nav-toggle {
     border-bottom-color: var(--gold);
   }
 }
+/* ---------- Nav group: the four product pages under one Products entry ----------
+   The desktop bar already runs its eleven links edge to edge, so the
+   products ride in a dropdown: hover or keyboard focus opens it on
+   desktop; in the mobile panel the group stands open as an indented
+   sub-list under its label. The menu card is navy-deep in both worlds,
+   matching the footer directory. main.js adds click toggling for touch. */
+.main-nav .nav-group { display: flex; flex-direction: column; align-items: stretch; }
+.main-nav .nav-group-toggle {
+  background: none; border: 0; cursor: pointer; text-align: left;
+  color: var(--navy); font: inherit; font-weight: 600;
+  font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.8125rem 0.125rem; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; min-height: 2.75rem; white-space: nowrap;
+}
+.main-nav .nav-group-toggle::after {
+  content: ""; margin-left: auto; width: 0; height: 0;
+  border-left: 0.3125rem solid transparent; border-right: 0.3125rem solid transparent;
+  border-top: 0.375rem solid currentColor;
+}
+.main-nav .nav-group-menu { display: flex; flex-direction: column; }
+.main-nav .nav-group-menu a { padding-left: 1.25rem; }
+.main-nav .nav-group-menu a:last-child { border-bottom: 1px solid var(--line); }
+.band-page .main-nav .nav-group-toggle {
+  color: var(--cream); border-bottom-color: rgba(250, 245, 234, 0.18);
+}
+@media (min-width: 80em) {
+  /* One entry wider, the bar breathes a touch tighter: gap and link
+     padding ease down so all twelve entries fit the 75rem wrap at 80em
+     with room to spare (measured: without this the row overflows the
+     wrap by ~63px and clips Contact). */
+  .main-nav { gap: 0.25rem; }
+  .main-nav a { padding-left: 0.375rem; padding-right: 0.375rem; }
+  .main-nav .nav-group { position: relative; flex-direction: row; align-items: stretch; }
+  .main-nav .nav-group-toggle {
+    font-size: 0.76rem; padding: 0.75rem 0.5rem; align-items: center;
+    border-bottom: 1px solid transparent;
+  }
+  .main-nav .nav-group-toggle::after { margin-left: 0.375rem; }
+  .main-nav .nav-group:hover .nav-group-toggle,
+  .main-nav .nav-group:focus-within .nav-group-toggle { border-bottom-color: var(--gold); }
+  .main-nav .nav-group-menu {
+    display: none; position: absolute; top: 100%; left: -0.5rem; z-index: 30;
+    min-width: 14rem; padding: 0.5rem 0;
+    background: var(--navy-deep); border: 1px solid var(--gold);
+    box-shadow: 0 1rem 2rem rgba(12, 22, 40, 0.28);
+  }
+  .main-nav .nav-group:hover .nav-group-menu,
+  .main-nav .nav-group:focus-within .nav-group-menu,
+  .main-nav .nav-group.open .nav-group-menu { display: flex; }
+  .main-nav .nav-group-menu a {
+    color: var(--cream); border-bottom: 0; min-height: 0;
+    padding: 0.625rem 1.125rem; font-size: 0.78rem;
+  }
+  .main-nav .nav-group-menu a:last-child { border-bottom: 0; }
+  .main-nav .nav-group-menu a:hover { color: var(--gold); border-bottom-color: transparent; }
+  html.js .band-page .site-header:not(.solid) .main-nav .nav-group-toggle {
+    color: var(--cream); border-bottom-color: transparent;
+  }
+  html.js .band-page .site-header:not(.solid) .main-nav .nav-group:hover .nav-group-toggle,
+  html.js .band-page .site-header:not(.solid) .main-nav .nav-group:focus-within .nav-group-toggle {
+    border-bottom-color: var(--gold);
+  }
+}
+
 /* The intro block under a band reads as an editorial lede, left-aligned. */
 .section-head.page-intro { text-align: left; margin-left: 0; }
 .section-head.page-intro p { max-width: 45rem; }
