@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
 <!--
   SL-SHARE-1 viewer: a single static page with no external resources,
   no scripts loaded from anywhere else, and no network calls. The
@@ -21,25 +22,28 @@
 -->
 <style>
   :root {
-    --bg: #f2f2f7;
-    --surface: #ffffff;
-    --label: #1c1c1e;
-    --secondary: #6e6e73;
-    --hairline: #d1d1d6;
-    --accent: #007aff;
-    --green: #34c759;
-    --lime: #8ac926;
-    --orange: #ff9500;
-    --red: #ff3b30;
+    --bg: #FAF5EA;
+    --surface: #FFFDF6;
+    --label: #232B3D;
+    --secondary: #5B6274;
+    --hairline: #E0D5B9;
+    --accent: #96762A;
+    --green: #2e9e4f;
+    --lime: #7cb518;
+    --orange: #e07b00;
+    --red: #d63a2f;
+    --serif: "Noto Serif", Georgia, "Times New Roman", serif;
+    --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #000000;
-      --surface: #1c1c1e;
-      --label: #ffffff;
-      --secondary: #aeaeb2;
-      --hairline: #38383a;
-      --accent: #0a84ff;
+      --bg: #101A30;
+      --surface: #1B2745;
+      --label: #F2EDDF;
+      --secondary: #B9C0CF;
+      --hairline: #3A4767;
+      --accent: #C19A3D;
     }
   }
   * { box-sizing: border-box; }
@@ -47,35 +51,35 @@
     margin: 0;
     background: var(--bg);
     color: var(--label);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.4;
+    font-family: var(--sans);
+    line-height: 1.5;
   }
-  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 28px; font-weight: 700; margin: 0 0 2px; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 16px 52px; }
+  h1 { font-family: var(--serif); font-size: 30px; font-weight: 700; margin: 0 0 2px; line-height: 1.2; }
   h2 {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.6px;
-    text-transform: uppercase; color: var(--secondary);
-    margin: 28px 4px 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin: 30px 4px 8px;
   }
   .card {
     background: var(--surface);
+    border: 1px solid var(--hairline);
     border-radius: 12px;
-    padding: 20px;
+    padding: 22px;
     margin-top: 12px;
   }
   .brand { color: var(--secondary); font-size: 15px; }
   .score-row { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; }
-  .score { font-size: 64px; font-weight: 700; line-height: 1; }
+  .score { font-family: var(--serif); font-size: 64px; font-weight: 700; line-height: 1; }
   .of { color: var(--secondary); font-size: 17px; font-weight: 600; }
   .meta { color: var(--secondary); font-size: 13px; margin-top: 10px; }
   .chip {
-    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
     border: 1px solid var(--hairline); font-size: 13px; margin-top: 10px;
   }
   .ledger-row {
     display: flex; justify-content: space-between; gap: 16px;
-    padding: 5px 0;
+    padding: 6px 0;
   }
   .ledger-row .detail { color: var(--secondary); font-size: 13px; }
   .ledger-row.subtotal { font-weight: 600; }
@@ -86,7 +90,7 @@
   .points { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .disclaimer { color: var(--secondary); font-size: 13px; margin-top: 14px; }
   .notice {
-    background: var(--surface); border-radius: 12px; padding: 20px;
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 22px;
     margin-top: 24px; font-size: 17px;
   }
   footer { color: var(--secondary); font-size: 13px; margin-top: 28px; }
