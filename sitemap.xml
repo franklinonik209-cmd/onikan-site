@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://onikanglobal.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://onikanglobal.com/books.html</loc>
@@ -67,5 +67,29 @@
   <url>
     <loc>https://onikanglobal.com/ownvoice.html</loc>
     <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/links.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/keysweep.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/sentinel.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/state-of-the-scam.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/nairaapi.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://onikanglobal.com/watchers-chapter-one.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
