@@ -746,3 +746,18 @@ body.has-bar { padding-bottom: 3.125rem; }
   .stats, .distro, .prows { break-inside: avoid; }
   a { color: #000; }
 }
+
+/* ---------- Brand lockup fix (2026-12-01, visual audit) ----------
+   Measured defect: at the desktop tier the twelve-entry nav takes the
+   whole wrap and the flex row crushes .brand to 0.56px wide (the img
+   collapses under max-width:100%), so the lockup never renders. The
+   lockup is now flex-fixed at its natural size, and the nav lane eases
+   a step further (gap, link padding, tracking) to pay for it. Mobile
+   tiers are untouched. */
+.brand { flex: none; }
+@media (min-width: 80em) {
+  .header-in { gap: 0.75rem; }
+  .main-nav { gap: 0.125rem; }
+  .main-nav a { padding-left: 0.25rem; padding-right: 0.25rem; letter-spacing: 0.12em; }
+  .main-nav .nav-group-toggle { padding-left: 0.25rem; padding-right: 0.25rem; letter-spacing: 0.12em; }
+}
