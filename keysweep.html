@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeySweep: RSA Exposure Audit</title>
+<meta name="description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
+         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
+     line-height:1.15;margin:.2em 0 .3em}
+  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
+  .sub{color:var(--muted);max-width:62ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+  .card.alt{background:var(--card2)}
+  input[type="text"]{width:100%;background:#0E1220;color:var(--ink);
+           border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{background:var(--steel);color:#fff;border:0;border-radius:12px;
+         padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{filter:brightness(1.12)}
+  .fine{color:var(--muted);font-size:.92rem}
+  a{color:var(--teal)}
+  ul{margin:.6em 0 0 1.1em;padding:0}
+  li{margin:.3em 0}
+  .grade{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+         border-radius:14px;padding:14px 16px;margin-top:10px;background:#0E1220}
+  .gname{font-family:Manrope,Inter,sans-serif;font-weight:900;letter-spacing:.03em;
+         border-radius:10px;padding:4px 12px;white-space:nowrap;font-size:.95rem}
+  .PASS{background:#14312F;color:#7BD8C4} .OK{background:#17324A;color:#8FC3EC}
+  .WATCH{background:#2E2A17;color:#E4CD7A} .CRITICAL{background:#3D1620;color:#F0939F}
+  .REVIEW{background:#232A45;color:#B9C4DA}
+  .price{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+         border-radius:14px;padding:16px;margin-top:10px;background:#0E1220}
+  .amt{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.5rem;white-space:nowrap}
+  .price p{margin:.2em 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
+  <h1>KeySweep</h1>
+  <p class="sub">We inventory every SSH key and TLS certificate key your business
+  depends on, grade each one against the AI factoring era, and hand you a
+  rotation plan before legacy RSA becomes someone else's way in.</p>
+
+  <div class="card">
+    <h2>Free TLS key check</h2>
+    <p class="fine">Enter your public domain and we will run the same scanner the
+    full audit uses, then email you the grade: the key algorithm, its size, the
+    grade, the issuer, and the expiry date. No charge and no obligation.</p>
+    <div class="row">
+      <input type="text" id="domain" placeholder="yourbusiness.com" aria-label="Your domain">
+    </div>
+    <div class="row">
+      <button id="go">Request my free check</button>
+      <span class="fine">Opens your email app, addressed to us. Nothing is sent until you press send.</span>
+    </div>
+    <p class="fine">Prefer to write directly? Email
+    <a href="mailto:contact@onikanglobal.com?subject=Free%20KeySweep%20TLS%20check">contact@onikanglobal.com</a>
+    with your domain and ask for the free KeySweep check.</p>
+    <p class="fine">The free check grades the one public certificate a visitor's
+    browser can see. It cannot see the SSH keys inside your network, the deploy
+    keys nobody remembers creating, or the servers you did not set up. That is
+    what the audit is for.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>Why now</h2>
+    <ul>
+      <li>AI-assisted factoring took the public record from RSA-250 (829-bit, 2020)
+      to RSA-896 (896-bit, September 2026). The gap to RSA-1024 is now a budget
+      question, not a science question: Cognition estimates roughly $30M of GPU
+      time, and falling.</li>
+      <li>DeepMind (November 2026) published AI-found weaknesses in legacy
+      1024-bit RSA, including batch factoring about 30x cheaper per key.</li>
+      <li>NIST IR 8547 deprecates RSA at every key size after 2030 and disallows
+      it after 2035. RSA-2048 is not broken today, but it is on a published clock.</li>
+      <li>RSA-1024 and DSA should be treated as broken now.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>What KeySweep checks</h2>
+    <ul>
+      <li><b>SSH keys</b> on servers, workstations, and deploy accounts: every
+      public key and authorized_keys entry, with key type, bit length, and
+      fingerprint.</li>
+      <li><b>TLS certificates</b> on your public hosts: key type, bit length or
+      curve, issuer, and expiry.</li>
+    </ul>
+    <p class="fine">The scan is read-only. KeySweep never reads private key
+    contents and changes nothing on your systems.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>The grades</h2>
+    <div class="grade"><span class="gname PASS">PASS</span><span>Ed25519 or ECDSA. A modern key with no factoring exposure.</span></div>
+    <div class="grade"><span class="gname OK">OK</span><span>RSA 3072 or stronger. Sound today; plan rotation before 2030.</span></div>
+    <div class="grade"><span class="gname WATCH">WATCH</span><span>RSA 2048. Not broken, but the NIST deprecation clock is running.</span></div>
+    <div class="grade"><span class="gname CRITICAL">CRITICAL</span><span>RSA 1024 or weaker, or DSA. Treat as broken in the AI factoring era.</span></div>
+    <div class="grade"><span class="gname REVIEW">REVIEW</span><span>Anything unusual, flagged for a human to look at.</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Who this is for</h2>
+    <p>Small businesses, digital agencies, clinics, and law offices running legacy
+    SSH access or older TLS setups: anyone with servers they did not set up,
+    deploy keys nobody remembers creating, or a compliance review coming. The
+    buyer is the owner or office manager who needs a straight answer to one
+    question, in writing: are our keys safe?</p>
+  </div>
+
+  <div class="card alt">
+    <h2>What you get</h2>
+    <ul>
+      <li><b>A graded key inventory:</b> every key, where it lives, its grade, and
+      its fingerprint, as a plain language report plus a machine readable file.</li>
+      <li><b>A rotation plan ordered by risk:</b> what to replace first, the exact
+      target for each key (Ed25519 today, X25519 + ML-KEM post-quantum hybrid
+      where supported), and the order to do it in so nothing locks you out.</li>
+      <li><b>A short findings briefing:</b> the CRITICAL and WATCH items explained
+      in plain language, with the NIST 2030 deadline context.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Pricing</h2>
+    <div class="price"><span class="amt">Free</span>
+      <p><b>TLS key check.</b> One public domain, graded and explained by email.
+      The fastest way to see where you stand.</p></div>
+    <div class="price"><span class="amt">$299</span>
+      <p><b>Founding cohort audit.</b> The full audit below for the first 10
+      clients, in exchange for a testimonial and a case study.</p></div>
+    <div class="price"><span class="amt">$499</span>
+      <p><b>Core audit.</b> One fixed price covering up to 25 machines and public
+      hosts: the graded inventory, the rotation plan, and the briefing,
+      delivered in 48 hours.</p></div>
+    <div class="price"><span class="amt">$1,499</span>
+      <p><b>Done for you rotation (add-on).</b> We perform the key swaps from the
+      plan, then re-scan to prove the new state.</p></div>
+    <div class="price"><span class="amt">$299/yr</span>
+      <p><b>Annual re-audit.</b> Keys drift. The grade is re-issued every year
+      against the current factoring record.</p></div>
+    <p style="margin-top:16px">To book an audit, email
+    <a href="mailto:contact@onikanglobal.com?subject=KeySweep%20audit%20booking">contact@onikanglobal.com</a>
+    with the domains and machines you want covered. We confirm the fixed price
+    before any work begins.</p>
+  </div>
+
+  <p class="fine" style="margin-top:28px">KeySweep is a service of Onikan Global
+  Solutions LLC. Questions:
+  <a href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a>.</p>
+</div>
+<script>
+  document.getElementById('go').addEventListener('click', function () {
+    var d = document.getElementById('domain').value.trim();
+    if (!d) { document.getElementById('domain').focus(); return; }
+    var subject = 'Free KeySweep TLS check';
+    var body = 'Please run the free KeySweep TLS check for this domain:\n\n' + d +
+      '\n\nSend the grade and the key details to this email address.';
+    window.location.href = 'mailto:contact@onikanglobal.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
