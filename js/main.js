@@ -12,6 +12,26 @@
     });
   }
 
+  // Products dropdown: hover and keyboard focus open it via CSS; this
+  // click toggle covers touch, where neither fires reliably. On small
+  // screens the group stands open in the panel and the button is inert.
+  var groupToggle = document.querySelector(".nav-group-toggle");
+  if (groupToggle) {
+    groupToggle.addEventListener("click", function () {
+      if (!window.matchMedia("(min-width: 80em)").matches) { return; }
+      var group = groupToggle.parentElement;
+      var open = group.classList.toggle("open");
+      groupToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (event) {
+      var group = groupToggle.parentElement;
+      if (group.classList.contains("open") && !group.contains(event.target)) {
+        group.classList.remove("open");
+        groupToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   var year = document.querySelector("[data-year]");
   if (year) { year.textContent = String(new Date().getFullYear()); }
 
