@@ -2,174 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KeySweep: RSA Exposure Audit</title>
-<meta name="theme-color" content="#121626">
+<meta name="description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/brand/apple-touch-icon.png">
-<meta name="description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#14213C">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://onikanglobal.com/keysweep.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onikan Global Solutions LLC">
+<meta property="og:title" content="KeySweep: RSA Exposure Audit">
+<meta property="og:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<meta property="og:url" content="https://onikanglobal.com/keysweep.html">
+<meta property="og:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Onikan Global Solutions LLC: The record, made accessible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeySweep: RSA Exposure Audit">
+<meta name="twitter:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<meta name="twitter:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "KeySweep: RSA Exposure Audit",
+  "url": "https://onikanglobal.com/keysweep.html",
+  "description": "KeySweep inventories every SSH key and TLS certificate key a business depends on, grades each one against the AI factoring era, and hands over a rotation plan ordered by risk.",
+  "publisher": { "@type": "Organization", "name": "Onikan Global Solutions LLC", "url": "https://onikanglobal.com/" }
+}
+</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
 <style>
-  :root{ --bg:#121626; --ink:#DCE3EC; --steel:#4C7CAC; --teal:#28A8B0;
-         --card:#1A2036; --card2:#171D31; --muted:#9AA7BD; --line:#2A3350; }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:900;font-size:2.1rem;
-     line-height:1.15;margin:.2em 0 .3em}
-  h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:1.25rem;margin:0 0 .4em}
-  .sub{color:var(--muted);max-width:62ch}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
-  .card.alt{background:var(--card2)}
-  input[type="text"]{width:100%;background:#0E1220;color:var(--ink);
-           border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-  button{background:var(--steel);color:#fff;border:0;border-radius:12px;
-         padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
-  button:hover{filter:brightness(1.12)}
-  .buy{display:inline-block;background:var(--steel);color:#fff;border-radius:12px;
-       padding:10px 18px;font-weight:600;text-decoration:none;margin-top:8px}
-  .buy:hover{filter:brightness(1.12)}
-  .fine{color:var(--muted);font-size:.92rem}
-  a{color:var(--teal)}
-  ul{margin:.6em 0 0 1.1em;padding:0}
-  li{margin:.3em 0}
-  .grade{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
-         border-radius:14px;padding:14px 16px;margin-top:10px;background:#0E1220}
-  .gname{font-family:Manrope,Inter,sans-serif;font-weight:900;letter-spacing:.03em;
-         border-radius:10px;padding:4px 12px;white-space:nowrap;font-size:.95rem}
-  .PASS{background:#14312F;color:#7BD8C4} .OK{background:#17324A;color:#8FC3EC}
-  .WATCH{background:#2E2A17;color:#E4CD7A} .CRITICAL{background:#3D1620;color:#F0939F}
-  .REVIEW{background:#232A45;color:#B9C4DA}
-  .price{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
-         border-radius:14px;padding:16px;margin-top:10px;background:#0E1220}
-  .amt{font-family:Manrope,Inter,sans-serif;font-weight:900;font-size:1.5rem;white-space:nowrap}
-  .price p{margin:.2em 0}
+  /* KeySweep page only: the free-check tool row, the grade ledger, and
+     pricing-table actions, in the house dialect. Shared styles stay in
+     css/styles.css; nothing here restyles a shared class. */
+  .tool-row { display: flex; flex-direction: column; gap: 0.875rem; max-width: 53.75rem; }
+  @media (min-width: 48em) { .tool-row { flex-direction: row; align-items: stretch; } }
+  .tool-input {
+    flex: 1 1 auto; min-width: 0; background: var(--paper);
+    border: 1px solid var(--line); color: var(--ink);
+    font: inherit; font-size: 1.05rem; padding: 0.875rem 1rem; min-height: 2.75rem;
+  }
+  .tool-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  button.btn { font: inherit; cursor: pointer; }
+  .tool-note { color: var(--muted); font-size: 0.92rem; margin-top: 0.75rem; }
+  .grades { list-style: none; margin: 0; padding: 0; max-width: 53.75rem; }
+  .grades li {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    padding: 1.375rem 0.125rem; border-bottom: 1px solid var(--line);
+  }
+  .grades li:first-child { border-top: 1px solid var(--line); }
+  .grades p { margin: 0; }
+  .grade-chip {
+    flex: none; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em;
+    padding: 0.4rem 0.7rem; border: 1px solid var(--line); margin-top: 0.2rem;
+  }
+  .g-pass { background: #E4EFE6; color: #1E5B3A; }
+  .g-ok { background: #E4ECF5; color: #2C4A6E; }
+  .g-watch { background: #F6EEDA; color: #7A5B12; }
+  .g-critical { background: #F8E4E0; color: #8C2B23; }
+  .g-review { background: #E8EAF0; color: #3D465E; }
+  .btn.small { padding: 0.72rem 1.15rem; font-size: 0.78rem; }
+  table.cmp td .btn { margin-top: 0.625rem; }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-<div class="wrap">
-  <div class="fine">ONIKAN GLOBAL SOLUTIONS</div>
-  <h1>KeySweep</h1>
-  <p class="sub">We inventory every SSH key and TLS certificate key your business
-  depends on, grade each one against the AI factoring era, and hand you a
-  rotation plan before legacy RSA becomes someone else's way in.</p>
+<body class="has-bar band-page">
+<a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="card">
-    <h2>Free TLS key check</h2>
-    <p class="fine">Enter your public domain and we will run the same scanner the
-    full audit uses, then email you the grade: the key algorithm, its size, the
-    grade, the issuer, and the expiry date. No charge and no obligation.</p>
-    <div class="row">
-      <input type="text" id="domain" placeholder="yourbusiness.com" aria-label="Your domain">
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="Onikan Global Solutions LLC, home">
+      <img class="brand-dark" src="assets/img/brand/logo-horizontal.webp" width="624" height="245" decoding="async" alt="Onikan Global Solutions LLC">
+      <img class="brand-light" src="assets/img/brand/logo-mono-white.webp" width="624" height="245" alt="" aria-hidden="true" decoding="async">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="https://onikan-global.printify.me/" target="_blank" rel="noopener">Merch</a>
+      <a href="https://payhip.com/TabletsTruth" target="_blank" rel="noopener">Workbooks</a>
+      <a href="https://www.youtube.com/@tabletsandtruthofficial" target="_blank" rel="noopener">Channels</a>
+      <a href="reading-room.html">Reading Room</a>
+      <a href="apps.html">Apps &amp; Software</a>
+      <a href="services.html">Services</a>
+      <a href="ownvoice.html">OwnVoice</a>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-haspopup="true" aria-expanded="false">Products</button>
+        <div class="nav-group-menu">
+          <a href="keysweep.html" aria-current="page">KeySweep</a>
+          <a href="sentinel.html">Sentinel</a>
+          <a href="state-of-the-scam.html">State of the Scam</a>
+          <a href="nairaapi.html">NairaAPI</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-band">
+    <picture class="band-media" aria-hidden="true"><source type="image/webp" srcset="assets/img/reading-room/ep16/met-seal-18c-480.webp 480w, assets/img/reading-room/ep16/met-seal-18c.webp 1080w" sizes="100vw"><img src="assets/img/reading-room/ep16/met-seal-18c.jpg" srcset="assets/img/reading-room/ep16/met-seal-18c-480.jpg 480w, assets/img/reading-room/ep16/met-seal-18c.jpg 1080w" sizes="100vw" alt="" width="1080" height="781" fetchpriority="high" decoding="async"></picture>
+    <div class="wrap band-in">
+      <p class="band-crumb"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">&rarr;</span> <span>KeySweep</span></p>
+      <h1>KeySweep</h1>
     </div>
-    <div class="row">
-      <button id="go">Request my free check</button>
-      <span class="fine">Opens your email app, addressed to us. Nothing is sent until you press send.</span>
+    <p class="band-credit">Cylinder seal, 18th to 17th century BCE. Metropolitan Museum of Art, Open Access. License: CC0.</p>
+  </div>
+
+  <section class="section wrap" aria-labelledby="keysweep-h">
+    <p class="kicker">RSA exposure audit</p>
+    <h2 id="keysweep-h">Are your keys safe?</h2>
+    <p>We inventory every SSH key and TLS certificate key your business depends on, grade each one against the AI factoring era, and hand you a rotation plan before legacy RSA becomes someone else&rsquo;s way in.</p>
+    <p class="btn-row" style="justify-content:flex-start">
+      <a class="btn" href="#free-check">Request the free TLS check</a>
+      <a class="hero-alt" href="#pricing">or see audit pricing</a>
+    </p>
+  </section>
+
+  <section class="section wrap" id="free-check" aria-labelledby="free-check-h">
+    <p class="kicker">Free TLS key check</p>
+    <h2 id="free-check-h">Start with the free check</h2>
+    <p>Enter your public domain and we will run the same scanner the full audit uses, then email you the grade: the key algorithm, its size, the grade, the issuer, and the expiry date. No charge and no obligation.</p>
+    <div class="tool-row">
+      <input class="tool-input" type="text" id="domain" placeholder="yourbusiness.com" aria-label="Your domain">
+      <button class="btn" type="button" id="go">Request my free check</button>
     </div>
-    <p class="fine">Prefer to write directly? Email
-    <a href="mailto:contact@onikanglobal.com?subject=Free%20KeySweep%20TLS%20check">contact@onikanglobal.com</a>
-    with your domain and ask for the free KeySweep check.</p>
-    <p class="fine">The free check grades the one public certificate a visitor's
-    browser can see. It cannot see the SSH keys inside your network, the deploy
-    keys nobody remembers creating, or the servers you did not set up. That is
-    what the audit is for.</p>
-  </div>
+    <p class="tool-note">Opens your email app, addressed to us. Nothing is sent until you press send.</p>
+    <p>Prefer to write directly? Email <a href="mailto:contact@onikanglobal.com?subject=Free%20KeySweep%20TLS%20check">contact@onikanglobal.com</a> with your domain and ask for the free KeySweep check.</p>
+    <p>The free check grades the one public certificate a visitor&rsquo;s browser can see. It cannot see the SSH keys inside your network, the deploy keys nobody remembers creating, or the servers you did not set up. That is what the audit is for.</p>
+  </section>
 
-  <div class="card alt">
-    <h2>Why now</h2>
-    <ul>
-      <li>AI-assisted factoring took the public record from RSA-250 (829-bit, 2020)
-      to RSA-896 (896-bit, September 2026). The gap to RSA-1024 is now a budget
-      question, not a science question: Cognition estimates roughly $30M of GPU
-      time, and falling.</li>
-      <li>DeepMind (November 2026) published AI-found weaknesses in legacy
-      1024-bit RSA, including batch factoring about 30x cheaper per key.</li>
-      <li>NIST IR 8547 deprecates RSA at every key size after 2030 and disallows
-      it after 2035. RSA-2048 is not broken today, but it is on a published clock.</li>
-      <li>RSA-1024 and DSA should be treated as broken now.</li>
+  <section class="section wrap" aria-labelledby="why-now-h">
+    <div class="section-head">
+      <p class="kicker">The factoring record</p>
+      <h2 id="why-now-h">Why now</h2>
+    </div>
+    <div class="grid cols-2">
+      <article class="card reveal">
+        <p>AI-assisted factoring took the public record from RSA-250 (829-bit, 2020) to RSA-896 (896-bit, September 2026). The gap to RSA-1024 is now a budget question, not a science question: Cognition estimates roughly $30M of GPU time, and falling.</p>
+      </article>
+      <article class="card reveal">
+        <p>DeepMind (November 2026) published AI-found weaknesses in legacy 1024-bit RSA, including batch factoring about 30x cheaper per key.</p>
+      </article>
+      <article class="card reveal">
+        <p>NIST IR 8547 deprecates RSA at every key size after 2030 and disallows it after 2035. RSA-2048 is not broken today, but it is on a published clock.</p>
+      </article>
+      <article class="card reveal">
+        <p>RSA-1024 and DSA should be treated as broken now.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="checks-h">
+    <div class="section-head">
+      <p class="kicker">The audit</p>
+      <h2 id="checks-h">What KeySweep checks</h2>
+    </div>
+    <div class="grid cols-2">
+      <article class="card reveal">
+        <p><strong>SSH keys</strong> on servers, workstations, and deploy accounts: every public key and authorized_keys entry, with key type, bit length, and fingerprint.</p>
+      </article>
+      <article class="card reveal">
+        <p><strong>TLS certificates</strong> on your public hosts: key type, bit length or curve, issuer, and expiry.</p>
+      </article>
+    </div>
+    <p class="prov" style="margin-top:2.5rem">The scan is read-only. KeySweep never reads private key contents and changes nothing on your systems.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="grades-h">
+    <p class="kicker">Grading</p>
+    <h2 id="grades-h">The grades</h2>
+    <ul class="grades">
+      <li><span class="grade-chip g-pass">PASS</span><p>Ed25519 or ECDSA. A modern key with no factoring exposure.</p></li>
+      <li><span class="grade-chip g-ok">OK</span><p>RSA 3072 or stronger. Sound today; plan rotation before 2030.</p></li>
+      <li><span class="grade-chip g-watch">WATCH</span><p>RSA 2048. Not broken, but the NIST deprecation clock is running.</p></li>
+      <li><span class="grade-chip g-critical">CRITICAL</span><p>RSA 1024 or weaker, or DSA. Treat as broken in the AI factoring era.</p></li>
+      <li><span class="grade-chip g-review">REVIEW</span><p>Anything unusual, flagged for a human to look at.</p></li>
     </ul>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2>What KeySweep checks</h2>
-    <ul>
-      <li><b>SSH keys</b> on servers, workstations, and deploy accounts: every
-      public key and authorized_keys entry, with key type, bit length, and
-      fingerprint.</li>
-      <li><b>TLS certificates</b> on your public hosts: key type, bit length or
-      curve, issuer, and expiry.</li>
-    </ul>
-    <p class="fine">The scan is read-only. KeySweep never reads private key
-    contents and changes nothing on your systems.</p>
-  </div>
+  <section class="section wrap" aria-labelledby="who-h">
+    <p class="kicker">Who it serves</p>
+    <h2 id="who-h">Who this is for</h2>
+    <p>Small businesses, digital agencies, clinics, and law offices running legacy SSH access or older TLS setups: anyone with servers they did not set up, deploy keys nobody remembers creating, or a compliance review coming. The buyer is the owner or office manager who needs a straight answer to one question, in writing: are our keys safe?</p>
+  </section>
 
-  <div class="card alt">
-    <h2>The grades</h2>
-    <div class="grade"><span class="gname PASS">PASS</span><span>Ed25519 or ECDSA. A modern key with no factoring exposure.</span></div>
-    <div class="grade"><span class="gname OK">OK</span><span>RSA 3072 or stronger. Sound today; plan rotation before 2030.</span></div>
-    <div class="grade"><span class="gname WATCH">WATCH</span><span>RSA 2048. Not broken, but the NIST deprecation clock is running.</span></div>
-    <div class="grade"><span class="gname CRITICAL">CRITICAL</span><span>RSA 1024 or weaker, or DSA. Treat as broken in the AI factoring era.</span></div>
-    <div class="grade"><span class="gname REVIEW">REVIEW</span><span>Anything unusual, flagged for a human to look at.</span></div>
-  </div>
+  <section class="section wrap" aria-labelledby="deliverables-h">
+    <div class="section-head">
+      <p class="kicker">Deliverables</p>
+      <h2 id="deliverables-h">What you get</h2>
+    </div>
+    <div class="grid cols-3">
+      <article class="card reveal">
+        <p><strong>A graded key inventory:</strong> every key, where it lives, its grade, and its fingerprint, as a plain language report plus a machine readable file.</p>
+      </article>
+      <article class="card reveal">
+        <p><strong>A rotation plan ordered by risk:</strong> what to replace first, the exact target for each key (Ed25519 today, X25519 + ML-KEM post-quantum hybrid where supported), and the order to do it in so nothing locks you out.</p>
+      </article>
+      <article class="card reveal">
+        <p><strong>A short findings briefing:</strong> the CRITICAL and WATCH items explained in plain language, with the NIST 2030 deadline context.</p>
+      </article>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>Who this is for</h2>
-    <p>Small businesses, digital agencies, clinics, and law offices running legacy
-    SSH access or older TLS setups: anyone with servers they did not set up,
-    deploy keys nobody remembers creating, or a compliance review coming. The
-    buyer is the owner or office manager who needs a straight answer to one
-    question, in writing: are our keys safe?</p>
-  </div>
+  <section class="section wrap" id="pricing" aria-labelledby="pricing-h">
+    <p class="kicker">Pricing</p>
+    <h2 id="pricing-h">Pricing</h2>
+    <table class="cmp">
+      <thead><tr><th scope="col">Offer</th><th scope="col">What it covers</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">TLS key check</th>
+          <td>One public domain, graded and explained by email. The fastest way to see where you stand.</td>
+          <td>Free</td>
+        </tr>
+        <tr>
+          <th scope="row">Founding cohort audit</th>
+          <td>The full audit for the first 10 clients, in exchange for a testimonial and a case study.<br>
+          <a class="btn small" href="https://buy.stripe.com/6oU14mdHobhK7uZ2ii9k408">Buy the founding cohort audit</a></td>
+          <td>$299</td>
+        </tr>
+        <tr>
+          <th scope="row">Core audit</th>
+          <td>One fixed price covering up to 25 machines and public hosts: the graded inventory, the rotation plan, and the briefing, delivered in 48 hours.<br>
+          <a class="btn small" href="https://buy.stripe.com/dRmbJ07j099CeXr5uu9k409">Buy the core audit</a></td>
+          <td>$499</td>
+        </tr>
+        <tr>
+          <th scope="row">Done for you rotation (add-on)</th>
+          <td>We perform the key swaps from the plan, then re-scan to prove the new state.</td>
+          <td>$1,499</td>
+        </tr>
+        <tr>
+          <th scope="row">Annual re-audit</th>
+          <td>Keys drift. The grade is re-issued every year against the current factoring record.</td>
+          <td>$299/yr</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-  <div class="card alt">
-    <h2>What you get</h2>
-    <ul>
-      <li><b>A graded key inventory:</b> every key, where it lives, its grade, and
-      its fingerprint, as a plain language report plus a machine readable file.</li>
-      <li><b>A rotation plan ordered by risk:</b> what to replace first, the exact
-      target for each key (Ed25519 today, X25519 + ML-KEM post-quantum hybrid
-      where supported), and the order to do it in so nothing locks you out.</li>
-      <li><b>A short findings briefing:</b> the CRITICAL and WATCH items explained
-      in plain language, with the NIST 2030 deadline context.</li>
-    </ul>
-  </div>
+  <section class="band-navy cta-band" aria-labelledby="book-h">
+    <div class="wrap section center">
+      <p class="kicker">Book</p>
+      <h2 id="book-h">Book the audit</h2>
+      <p>To book an audit, email <a href="mailto:contact@onikanglobal.com?subject=KeySweep%20audit%20booking">contact@onikanglobal.com</a> with the domains and machines you want covered. We confirm the fixed price before any work begins.</p>
+      <p><a class="btn light" href="mailto:contact@onikanglobal.com?subject=KeySweep%20audit%20booking">contact@onikanglobal.com</a></p>
+      <p class="cta-alt">KeySweep is a service of Onikan Global Solutions LLC.</p>
+    </div>
+  </section>
+</main>
 
-  <div class="card">
-    <h2>Pricing</h2>
-    <div class="price"><span class="amt">Free</span>
-      <p><b>TLS key check.</b> One public domain, graded and explained by email.
-      The fastest way to see where you stand.</p></div>
-    <div class="price"><span class="amt">$299</span>
-      <p><b>Founding cohort audit.</b> The full audit below for the first 10
-      clients, in exchange for a testimonial and a case study.<br>
-      <a class="buy" href="https://buy.stripe.com/6oU14mdHobhK7uZ2ii9k408">Buy the founding cohort audit</a></p></div>
-    <div class="price"><span class="amt">$499</span>
-      <p><b>Core audit.</b> One fixed price covering up to 25 machines and public
-      hosts: the graded inventory, the rotation plan, and the briefing,
-      delivered in 48 hours.<br>
-      <a class="buy" href="https://buy.stripe.com/dRmbJ07j099CeXr5uu9k409">Buy the core audit</a></p></div>
-    <div class="price"><span class="amt">$1,499</span>
-      <p><b>Done for you rotation (add-on).</b> We perform the key swaps from the
-      plan, then re-scan to prove the new state.</p></div>
-    <div class="price"><span class="amt">$299/yr</span>
-      <p><b>Annual re-audit.</b> Keys drift. The grade is re-issued every year
-      against the current factoring record.</p></div>
-    <p style="margin-top:16px">To book an audit, email
-    <a href="mailto:contact@onikanglobal.com?subject=KeySweep%20audit%20booking">contact@onikanglobal.com</a>
-    with the domains and machines you want covered. We confirm the fixed price
-    before any work begins.</p>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <img src="assets/img/brand/logo-mono-white.webp" width="624" height="245" loading="lazy" decoding="async" alt="Onikan Global Solutions LLC">
+    <img class="seal-foot" src="assets/img/brand/anzu-seal-240.webp" width="240" height="240" loading="lazy" decoding="async" alt="The Anzu, house emblem of Onikan Global Solutions LLC">
+    <p class="fine">Onikan Global Solutions LLC &middot; Pennsylvania</p>
+    <p class="fine">Contact: <a class="foot-mail" href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a></p>
+    <p class="fine">Research &amp; collaboration: <a class="foot-mail" href="mailto:research@onikanglobal.com">research@onikanglobal.com</a></p>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="reading-room.html">Reading Room</a>
+      <a href="apps.html">Apps &amp; Software</a>
+      <a href="ownvoice.html">OwnVoice Studio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="rights.html">Rights &amp; Licensing</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="ch-label">Products</p>
+    <nav aria-label="Products">
+      <a href="keysweep.html">KeySweep</a>
+      <a href="sentinel.html">Sentinel</a>
+      <a href="state-of-the-scam.html">State of the Scam</a>
+      <a href="nairaapi.html">NairaAPI</a>
+    </nav>
+    <p class="ch-label">Channels &amp; store</p>
+    <nav aria-label="Channels">
+      <a href="https://www.youtube.com/@tabletsandtruthofficial" rel="noopener">Tablets &amp; Truth on YouTube</a>
+      <a href="https://www.youtube.com/@forbiddenshelfbooks" rel="noopener">The Forbidden Shelf on YouTube</a>
+      <a href="https://open.spotify.com/show/12FZmmXES4H31LW6BMjgOz" rel="noopener">Tablets &amp; Truth on Spotify</a>
+      <a href="https://open.spotify.com/show/5PkBLEIsVaYYyw4GdgaJxk" rel="noopener">The Descent of the Watchers on Spotify</a>
+      <a href="https://payhip.com/TabletsTruth" rel="noopener">Payhip store</a>
+    </nav>
+    <p class="fine">&copy; <span data-year>2026</span> Onikan Global Solutions LLC. All rights reserved.</p>
   </div>
+</footer>
 
-  <p class="fine" style="margin-top:28px">KeySweep is a service of Onikan Global
-  Solutions LLC. Questions:
-  <a href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a>.</p>
-</div>
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="books.html">Browse the books</a>
+  <a href="mailto:contact@onikanglobal.com">Write to us</a>
+</nav>
+
+<script src="js/main.js"></script>
 <script>
   document.getElementById('go').addEventListener('click', function () {
     var d = document.getElementById('domain').value.trim();
