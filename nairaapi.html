@@ -37,20 +37,32 @@
   .np-sub { font-size: 1.2rem; color: var(--ink); }
   .np-note { color: var(--muted); font-size: 0.95rem; }
   .np-sec { border-top: 3px solid var(--gold); padding-top: 1.75rem; margin-top: 3rem; }
-  #waitlist-form fieldset, #poll-form fieldset {
+  #poll-form fieldset {
     border: 1px solid var(--line); background: #fff; border-radius: 10px;
     padding: 1.1rem 1.25rem 0.9rem; margin: 0 0 1rem;
   }
-  #waitlist-form legend, #poll-form legend {
+  #poll-form legend {
     font-weight: 600; font-size: 0.98rem; padding: 0 0.5rem; color: var(--ink);
   }
-  #waitlist-form label, #poll-form label {
+  #poll-form label {
     display: block; padding: 0.42rem 0; font-size: 1rem; cursor: pointer; line-height: 1.45;
   }
-  #waitlist-form label.inline, #poll-form label.inline { display: inline-block; margin-right: 1rem; }
-  #waitlist-form input[type="checkbox"], #poll-form input[type="checkbox"],
-  #waitlist-form input[type="radio"], #poll-form input[type="radio"] {
+  #poll-form label.inline { display: inline-block; margin-right: 1rem; }
+  #poll-form input[type="checkbox"],
+  #poll-form input[type="radio"] {
     accent-color: #0f5132; width: 1.05rem; height: 1.05rem; vertical-align: -0.15rem; margin-right: 0.45rem;
+  }
+  .np-field input[type="password"] {
+    width: 100%; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 8px;
+    font: inherit; font-size: 1rem; background: #fff; color: var(--ink);
+  }
+  .np-key {
+    display: block; word-break: break-all; background: #14213C; color: #fff;
+    border-radius: 8px; padding: 0.9rem 1rem; font-size: 0.95rem; margin: 0.6rem 0;
+  }
+  .np-code {
+    display: block; white-space: pre-wrap; word-break: break-all; background: #f4f1e6;
+    border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.85rem; margin: 0.6rem 0;
   }
   .np-field { margin-bottom: 1rem; }
   .np-field > span { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.98rem; }
@@ -122,49 +134,57 @@
       <p class="np-kicker">NairaAPI</p>
       <h2 id="naira-h">Use Claude, GPT, and Gemini. Pay in naira.</h2>
       <p class="np-sub">One API key. Frontier models. Pay with bank transfer or airtime, no international card needed.</p>
-      <p style="color:var(--muted)">Nigerian developers keep hitting the same wall: the models are open, the payment is not. International cards get declined, naira cards sit at a $0 international limit. We are building the fix: one key, frontier models, naira in, tokens out.</p>
+      <p style="color:var(--muted)">Nigerian developers keep hitting the same wall: the models are open, the payment is not. International cards get declined, naira cards sit at a $0 international limit. The fix is now in free beta: one key, frontier models, no international card needed to start.</p>
     </div>
 
-    <div class="np-sec" style="max-width:46rem" aria-labelledby="waitlist-h">
-      <h3 id="waitlist-h" style="font-size:1.6rem;margin-top:0">Join the waitlist</h3>
-      <p class="np-note">Five short fields. Only the first one is required.</p>
-      <form id="waitlist-form" novalidate>
+    <div class="np-sec" id="beta" style="max-width:46rem" aria-labelledby="beta-h">
+      <h3 id="beta-h" style="font-size:1.6rem;margin-top:0">Get your free beta key</h3>
+      <p class="np-note">The beta is free. Every key starts with a <strong>$1.00 usage cap</strong>, runs for <strong>30 days</strong>, and is limited to <strong>10 requests per minute</strong> and 20,000 tokens per minute across two models: <strong>frontier</strong> (Claude Sonnet) and <strong>value</strong> (Gemini Flash). Paid top-ups in naira arrive with the local payment rails, which are not live yet, so when the cap is reached the key pauses. No card is asked for, ever, during the beta.</p>
+      <form id="beta-form" novalidate>
       <div class="np-field">
-        <span id="contact-label">Email or WhatsApp number</span>
-        <input type="text" name="contact" id="contact" aria-labelledby="contact-label" autocomplete="email" required>
+        <span id="beta-name-label">Your name</span>
+        <input type="text" name="name" id="beta-name" aria-labelledby="beta-name-label" autocomplete="name" required>
       </div>
-      <fieldset>
-        <legend>Which models do you use today?</legend>
-        <label><input type="checkbox" name="models" value="Claude"> Claude</label>
-        <label><input type="checkbox" name="models" value="GPT"> GPT</label>
-        <label><input type="checkbox" name="models" value="Gemini"> Gemini</label>
-        <label><input type="checkbox" name="models" value="DeepSeek"> DeepSeek</label>
-        <label><input type="checkbox" name="models" value="Other"> Other</label>
-      </fieldset>
-      <fieldset>
-        <legend>How much do you spend on AI APIs in a typical month?</legend>
-        <label><input type="radio" name="spend" value="0"> &#8358;0</label>
-        <label><input type="radio" name="spend" value="under 5000"> under &#8358;5,000</label>
-        <label><input type="radio" name="spend" value="5000-20000"> &#8358;5,000 to &#8358;20,000</label>
-        <label><input type="radio" name="spend" value="20000-100000"> &#8358;20,000 to &#8358;100,000</label>
-        <label><input type="radio" name="spend" value="over 100000"> over &#8358;100,000</label>
-      </fieldset>
       <div class="np-field">
-        <span id="friction-label">What happens when you try to pay today?</span>
-        <input type="text" name="payment_friction" id="payment_friction" aria-labelledby="friction-label" maxlength="140">
+        <span id="beta-email-label">Email</span>
+        <input type="email" name="email" id="beta-email" aria-labelledby="beta-email-label" autocomplete="email" required>
       </div>
-      <fieldset>
-        <legend>Would you onboard through WhatsApp if the whole signup happened there?</legend>
-        <label class="inline"><input type="radio" name="whatsapp_onboard" value="Yes"> Yes</label>
-        <label class="inline"><input type="radio" name="whatsapp_onboard" value="No"> No</label>
-        <label class="inline"><input type="radio" name="whatsapp_onboard" value="Maybe"> Maybe</label>
-      </fieldset>
+      <div class="np-field">
+        <span id="beta-pass-label">Password (10 characters or more)</span>
+        <input type="password" name="password" id="beta-password" aria-labelledby="beta-pass-label" autocomplete="new-password" required>
+      </div>
+      <div class="np-field">
+        <span id="beta-company-label">Company or project (optional)</span>
+        <input type="text" name="company" id="beta-company" aria-labelledby="beta-company-label" autocomplete="organization">
+      </div>
+      <div class="np-field">
+        <span id="beta-use-label">What will you build with it? (optional)</span>
+        <input type="text" name="use_case" id="beta-use" aria-labelledby="beta-use-label" maxlength="500">
+      </div>
       <div class="np-field" style="display:none" aria-hidden="true">
-        <span>Company website</span>
-        <input type="text" name="company_website" tabindex="-1" autocomplete="off">
+        <span>Website</span>
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
       </div>
-      <button type="submit" class="np-btn" id="waitlist-btn" disabled>Join the waitlist</button>
-      <div class="np-status" id="waitlist-status" role="status"></div>
+      <button type="submit" class="np-btn" id="beta-btn" disabled>Create my account and key</button>
+      <div class="np-status" id="beta-status" role="status"></div>
+      <div id="beta-result"></div>
+    </form>
+    </div>
+
+    <div class="np-sec" style="max-width:46rem" aria-labelledby="login-h">
+      <h3 id="login-h" style="font-size:1.6rem;margin-top:0">Already have a beta account?</h3>
+      <p class="np-note">Log in to check your key status and limits. Your key itself is shown once, at signup, and is never displayed again.</p>
+      <form id="login-form" novalidate>
+      <div class="np-field">
+        <span id="login-email-label">Email</span>
+        <input type="email" name="email" id="login-email" aria-labelledby="login-email-label" autocomplete="email" required>
+      </div>
+      <div class="np-field">
+        <span id="login-pass-label">Password</span>
+        <input type="password" name="password" id="login-password" aria-labelledby="login-pass-label" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="np-btn" id="login-btn" disabled>Log in</button>
+      <div class="np-status" id="login-status" role="status"></div>
     </form>
     </div>
 
@@ -212,7 +232,7 @@
     </form>
     </div>
 
-    <p class="fine" style="max-width:46rem;margin-top:2.5rem">No spam. One email when the naira key is live. Your answers are never sold.</p>
+    <p class="fine" style="max-width:46rem;margin-top:2.5rem">No spam. Beta accounts are free and capped, as stated above. Your answers are never sold.</p>
   </section>
 </main>
 
@@ -260,10 +280,12 @@
 
 <script src="js/main.js"></script>
 <script>
-// Capture wiring: both forms POST as JSON to the same-origin capture
+// Capture wiring: the poll form POSTs as JSON to the same-origin capture
 // endpoint (a Cloudflare Worker on this zone, backed by a Durable Object
 // store). Route replaced 2026-11-30: the Kit form route died when the
 // house Kit trial ended behind a paid plan; this route is $0 end to end.
+// Beta onboarding (added 2026-12-06) posts to /nairaapi-beta, a second
+// Worker on this zone; the waitlist form it replaced is retired.
 var CAPTURE = { endpoint: "/nairaapi-capture" };
 (function () {
   function checked(form, name) {
@@ -313,16 +335,111 @@ var CAPTURE = { endpoint: "/nairaapi-capture" };
       });
     });
   }
-  arm("waitlist-form", "waitlist-btn", "waitlist-status", "waitlist", function (form) {
-    return {
-      contact: field(form, "contact"),
-      models: checkedAll(form, "models"),
-      spend: checked(form, "spend"),
-      payment_friction: field(form, "payment_friction"),
-      whatsapp_onboard: checked(form, "whatsapp_onboard"),
-      company_website: field(form, "company_website")
-    };
-  }, "You are on the list. One email when the naira key is live.");
+  // Beta onboarding: signup posts to /nairaapi-beta/signup; the returned
+  // claim token polls /nairaapi-beta/status until the key minter issues the
+  // key (usually under a minute). The key is displayed exactly once.
+  var BETA = { endpoint: "/nairaapi-beta" };
+  (function () {
+    var form = document.getElementById("beta-form");
+    var btn = document.getElementById("beta-btn");
+    var status = document.getElementById("beta-status");
+    var result = document.getElementById("beta-result");
+    btn.disabled = false;
+    function show(msg) { status.textContent = msg; status.style.display = "block"; }
+    function poll(claim, tries) {
+      fetch(BETA.endpoint + "/status", { headers: { "X-Claim-Token": claim } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.status === "ready") {
+            show("Your beta account is live. Save this key now: it is shown only once and cannot be displayed again.");
+            result.innerHTML =
+              '<span class="np-key"></span>' +
+              '<p class="np-note">Your first call:</p>' +
+              '<code class="np-code"></code>' +
+              '<p class="np-note">API base: <strong>' + d.api_base + '</strong>. Models: <strong>frontier</strong> and <strong>value</strong>. ' + d.limits.note + '</p>';
+            result.querySelector(".np-key").textContent = d.key;
+            result.querySelector(".np-code").textContent = d.first_call;
+            try { sessionStorage.removeItem("nairaapi-claim"); } catch (e) {}
+            btn.disabled = false;
+          } else if (d.status === "delivered") {
+            show("Your key was already displayed once in this browser session flow. If you lost it, contact contact@onikanglobal.com and we will reissue it.");
+            btn.disabled = false;
+          } else if (tries > 0) {
+            show("Account created. Issuing your key, usually under a minute...");
+            setTimeout(function () { poll(claim, tries - 1); }, 5000);
+          } else {
+            show("Your account is created and your key is still being issued. Log in below in a few minutes to check its status, or keep this page open and reload it.");
+            btn.disabled = false;
+          }
+        })
+        .catch(function () {
+          if (tries > 0) setTimeout(function () { poll(claim, tries - 1); }, 5000);
+          else { show("We could not check your key status. Your account exists; log in below to check."); btn.disabled = false; }
+        });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var payload = {
+        name: field(form, "name"),
+        email: field(form, "email"),
+        password: field(form, "password"),
+        company: field(form, "company"),
+        use_case: field(form, "use_case"),
+        website: field(form, "website")
+      };
+      if (!payload.name.trim() || !payload.email.trim()) { show("Please add your name and email."); return; }
+      if (payload.password.length < 10) { show("Password must be at least 10 characters."); return; }
+      btn.disabled = true;
+      show("Creating your account...");
+      fetch(BETA.endpoint + "/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+      }).then(function (res) {
+        if (!res.ok) { show(res.d.error || "Signup failed. Please try again."); btn.disabled = false; return; }
+        try { sessionStorage.setItem("nairaapi-claim", res.d.claim_token); } catch (e) {}
+        form.reset();
+        poll(res.d.claim_token, 36);
+      }).catch(function () {
+        show("Something went wrong and your account was not created. Please try again.");
+        btn.disabled = false;
+      });
+    });
+    // If the page reloads mid-issuance, resume polling for the stored claim.
+    try {
+      var saved = sessionStorage.getItem("nairaapi-claim");
+      if (saved) { show("Resuming your key issuance..."); poll(saved, 36); }
+    } catch (e) {}
+
+    var lform = document.getElementById("login-form");
+    var lbtn = document.getElementById("login-btn");
+    var lstatus = document.getElementById("login-status");
+    lbtn.disabled = false;
+    lform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      lbtn.disabled = true;
+      lstatus.textContent = "Checking...";
+      lstatus.style.display = "block";
+      fetch(BETA.endpoint + "/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: field(lform, "email"), password: field(lform, "password") })
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+      }).then(function (res) {
+        if (!res.ok) { lstatus.textContent = res.d.error || "Login failed."; lbtn.disabled = false; return; }
+        var d = res.d;
+        lstatus.textContent = "Welcome back, " + d.name + ". Account status: " + d.status + ". Key issued: " + (d.key_issued ? "yes" : "not yet") + ". API base: " + d.api_base + ". " + d.limits.note;
+        lform.reset();
+        lbtn.disabled = false;
+      }).catch(function () {
+        lstatus.textContent = "Login failed. Please try again.";
+        lbtn.disabled = false;
+      });
+    });
+  })();
   arm("poll-form", "poll-btn", "poll-status", "poll", function (form) {
     return {
       q1: checked(form, "q1"),
