@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KeySweep: RSA Exposure Audit</title>
-<meta name="description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<meta name="description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free public-surface check.">
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Onikan Global Solutions LLC">
 <meta property="og:title" content="KeySweep: RSA Exposure Audit">
-<meta property="og:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<meta property="og:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free public-surface check.">
 <meta property="og:url" content="https://onikanglobal.com/keysweep.html">
 <meta property="og:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Onikan Global Solutions LLC: The record, made accessible.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KeySweep: RSA Exposure Audit">
-<meta name="twitter:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free TLS key check.">
+<meta name="twitter:description" content="KeySweep inventories every SSH key and TLS certificate key your business depends on, grades each one against the AI factoring era, and hands you a rotation plan. Start with a free public-surface check.">
 <meta name="twitter:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
 <script type="application/ld+json">
 {
@@ -124,22 +124,22 @@
     <h2 id="keysweep-h">Are your keys safe?</h2>
     <p>We inventory every SSH key and TLS certificate key your business depends on, grade each one against the AI factoring era, and hand you a rotation plan before legacy RSA becomes someone else&rsquo;s way in.</p>
     <p class="btn-row" style="justify-content:flex-start">
-      <a class="btn" href="#free-check">Request the free TLS check</a>
+      <a class="btn" href="#free-check">Request the free surface check</a>
       <a class="hero-alt" href="#pricing">or see audit pricing</a>
     </p>
   </section>
 
   <section class="section wrap" id="free-check" aria-labelledby="free-check-h">
-    <p class="kicker">Free TLS key check</p>
+    <p class="kicker">Free public-surface check</p>
     <h2 id="free-check-h">Start with the free check</h2>
-    <p>Enter your public domain and we will run the same scanner the full audit uses, then email you the grade: the key algorithm, its size, the grade, the issuer, and the expiry date. No charge and no obligation.</p>
+    <p>Enter your public domain and we will scan what the open internet can already see, then email you the graded report: your certificate key and its grade, the security headers your site sends or skips, your cookie settings, the email-authentication records that stop strangers sending as you, and the subdomains your public certificates expose. This is the view an attacker starts from. No charge and no obligation.</p>
     <div class="tool-row">
       <input class="tool-input" type="text" id="domain" placeholder="yourbusiness.com" aria-label="Your domain">
       <button class="btn" type="button" id="go">Request my free check</button>
     </div>
     <p class="tool-note">Opens your email app, addressed to us. Nothing is sent until you press send.</p>
-    <p>Prefer to write directly? Email <a href="mailto:contact@onikanglobal.com?subject=Free%20KeySweep%20TLS%20check">contact@onikanglobal.com</a> with your domain and ask for the free KeySweep check.</p>
-    <p>The free check grades the one public certificate a visitor&rsquo;s browser can see. It cannot see the SSH keys inside your network, the deploy keys nobody remembers creating, or the servers you did not set up. That is what the audit is for.</p>
+    <p>Prefer to write directly? Email <a href="mailto:contact@onikanglobal.com?subject=Free%20KeySweep%20surface%20check">contact@onikanglobal.com</a> with your domain and ask for the free KeySweep check.</p>
+    <p>The free check reads only public information: the certificate, the headers, the DNS records, the public certificate log. It cannot see the SSH keys inside your network, the deploy keys nobody remembers creating, or the servers you did not set up. That is what the audit is for.</p>
   </section>
 
   <section class="section wrap" aria-labelledby="why-now-h">
@@ -310,9 +310,9 @@
   document.getElementById('go').addEventListener('click', function () {
     var d = document.getElementById('domain').value.trim();
     if (!d) { document.getElementById('domain').focus(); return; }
-    var subject = 'Free KeySweep TLS check';
-    var body = 'Please run the free KeySweep TLS check for this domain:\n\n' + d +
-      '\n\nSend the grade and the key details to this email address.';
+    var subject = 'Free KeySweep surface check';
+    var body = 'Please run the free KeySweep surface check for this domain:\n\n' + d +
+      '\n\nSend the grade and the findings to this email address.';
     window.location.href = 'mailto:contact@onikanglobal.com?subject=' +
       encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
