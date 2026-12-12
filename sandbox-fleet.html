@@ -54,6 +54,9 @@
   button.btn { font: inherit; cursor: pointer; }
   .tool-note { color: var(--muted); font-size: 0.92rem; margin-top: 0.75rem; }
   .btn.small { padding: 0.72rem 1.15rem; font-size: 0.78rem; }
+  .powered-e2b { display: flex; align-items: center; margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+  .powered-e2b a { display: inline-flex; align-items: center; }
+  .powered-e2b img { height: 1.25rem; width: auto; margin: 0.625rem; }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -150,6 +153,7 @@
     <h2 id="what-h">What SandFleet is</h2>
     <p>SandFleet is a setup and management service built on CubeSandbox, an open-source sandbox platform released under the Apache 2.0 license. It runs each sandbox as a hardware-isolated microVM and speaks the standard E2B SDK, so code written for E2B points at your fleet with one environment variable change. We sell our installation, hardening, and management. We never sell you the open-source code, and we never host your workloads on our machines.</p>
     <p class="prov">We run this same platform on our own workstation. In our bench, a fresh sandbox was ready in about two tenths of a second under nested virtualization; the platform&rsquo;s bare-metal figure is under 60 milliseconds. Your mileage depends on your hardware, and we will tell you what to expect before we install anything.</p>
+    <p class="powered-e2b">Powered by <a href="https://e2b.dev" rel="noopener"><img src="assets/e2b-logotype-black-l.svg" width="45" height="20" alt="E2B"></a></p>
   </section>
 
   <section class="section wrap" aria-labelledby="includes-h">
@@ -252,6 +256,34 @@
   <a href="mailto:contact@onikanglobal.com">Write to us</a>
 </nav>
 
+<div id="exit-offer" role="dialog" aria-modal="false" aria-labelledby="exit-offer-h" hidden style="position:fixed;inset:auto 1rem 1rem auto;max-width:22rem;z-index:60;background:#101418;color:#e8e4da;border:1px solid #3a4350;border-radius:12px;padding:1.1rem 1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+  <h2 id="exit-offer-h" style="margin:.1rem 0 .5rem;font-size:1.15rem">Before you go: is your sandbox the leak?</h2>
+  <p style="margin:.3rem 0 .8rem;line-height:1.45">Most teams come to SandFleet for capacity. The ones who stay came because a test environment touched data it never should have. Our one page readiness check walks the five places sandboxes leak, in plain language, free.</p>
+  <p style="margin:.3rem 0">
+    <a href="mailto:contact@onikanglobal.com?subject=SandFleet%20readiness%20check&amp;body=Please%20send%20the%20one%20page%20sandbox%20readiness%20check." style="color:#d8b25c;font-weight:600">Send me the readiness check</a>
+    &nbsp;·&nbsp;
+    <button id="exit-offer-close" type="button" style="background:none;border:none;color:#9aa3ad;cursor:pointer;font:inherit">No thanks</button>
+  </p>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('exit-offer');
+    var shown = false;
+    function show() {
+      if (shown || sessionStorage.getItem('sf-exit-offer')) return;
+      shown = true;
+      sessionStorage.setItem('sf-exit-offer', '1');
+      box.hidden = false;
+    }
+    document.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget && e.clientY <= 8) show();
+    });
+    setTimeout(show, 90000);
+    document.getElementById('exit-offer-close').addEventListener('click', function () {
+      box.hidden = true;
+    });
+  })();
+</script>
 <script src="js/main.js"></script>
 <script>
   document.getElementById('go').addEventListener('click', function () {
