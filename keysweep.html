@@ -129,6 +129,12 @@
     </p>
   </section>
 
+  <section class="section wrap" aria-labelledby="quick-answer-h">
+    <p class="kicker">Quick answer</p>
+    <h2 id="quick-answer-h">What KeySweep is</h2>
+    <p>KeySweep is an RSA exposure audit from Onikan Global Solutions LLC. It inventories the SSH keys and TLS certificate keys a business depends on, grades each key from PASS to CRITICAL against the AI factoring record and the NIST deprecation clock, and delivers a rotation plan ordered by risk. A free public-surface check covers one domain; the core audit covers up to 25 machines and public hosts for $499.</p>
+  </section>
+
   <section class="section wrap" id="free-check" aria-labelledby="free-check-h">
     <p class="kicker">Free public-surface check</p>
     <h2 id="free-check-h">Start with the free check</h2>
@@ -256,6 +262,32 @@
         </tr>
       </tbody>
     </table>
+  </section>
+
+  <section class="section wrap" aria-labelledby="faq-h">
+    <p class="kicker">Questions</p>
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <h3>Is RSA-2048 broken?</h3>
+    <p>No. RSA-2048 is not broken today. It grades WATCH because NIST IR 8547 deprecates RSA at every key size after 2030 and disallows it after 2035, so rotation should be planned, not panicked.</p>
+    <h3>Which keys should be treated as broken now?</h3>
+    <p>RSA-1024 or weaker, and DSA. Those grade CRITICAL in the AI factoring era: the public factoring record reached RSA-896 in September 2026, and DeepMind published AI-found weaknesses in legacy 1024-bit RSA in November 2026, including batch factoring about 30 times cheaper per key.</p>
+    <h3>What does KeySweep check, and does it touch private keys?</h3>
+    <p>It checks SSH keys on servers, workstations, and deploy accounts, and TLS certificates on public hosts, recording key type, bit length or curve, issuer, expiry, and fingerprint. The scan is read-only. KeySweep never reads private key contents and changes nothing on your systems.</p>
+    <h3>What do we receive, and how fast?</h3>
+    <p>A graded key inventory as a plain language report plus a machine readable file, a rotation plan ordered by risk with the exact target for each key, and a short findings briefing. The core audit covers up to 25 machines and public hosts for $499, delivered in 48 hours. The free check covers one public domain.</p>
+    <h3>What should keys rotate to?</h3>
+    <p>Ed25519 today, and the X25519 + ML-KEM post-quantum hybrid where supported. That hybrid is already what most of the live internet negotiates: Cloudflare reported in December 2026 that 73 percent of human connections to its network use it.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="sources-h">
+    <p class="kicker">Sources</p>
+    <h2 id="sources-h">Sources</h2>
+    <ul>
+      <li>NIST IR 8547, the transition timeline deprecating RSA after 2030 and disallowing it after 2035.</li>
+      <li>NSA Cybersecurity Advisory PP-26-4956 (December 2, 2026), directing national security system owners, operators, and vendors to accelerate the move to post-quantum cryptography, starting with an inventory.</li>
+      <li>DeepMind (November 2026), AI-found weaknesses in legacy 1024-bit RSA.</li>
+      <li>Cloudflare (December 2026), post-quantum hybrid key exchange share of human connections.</li>
+    </ul>
   </section>
 
   <section class="band-navy cta-band" aria-labelledby="book-h">
