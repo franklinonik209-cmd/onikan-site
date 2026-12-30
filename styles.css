@@ -8,7 +8,7 @@
   --ink:#171110;
   --ink-2:#1d1512;
   --black:#0f0b09;
-  --gold:#C19A3D;
+  --gold:#C19A3D;--gold-text:#7E641F;
   --gold-soft:#d9bc55;
   --paper:#fdfbf7;
   --cream:#faf5ea;
@@ -47,7 +47,7 @@ section{padding:110px 0}
   font-family:var(--sans);
   font-size:.72rem;font-weight:500;
   letter-spacing:.32em;text-transform:uppercase;
-  color:var(--gold);
+  color:var(--gold-text);
 }
 h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.12}
 .on-dark h1,.on-dark h2,.on-dark h3{color:var(--cream)}
@@ -111,7 +111,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1
 .intro-body p{font-size:1.05rem;line-height:1.8;margin-bottom:22px}
 .intro-body p:last-child{margin-bottom:0}
 .gold-link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;font-weight:400}
-.gold-link:hover{color:var(--gold)}
+.gold-link:hover{color:var(--gold-text)}
 
 /* ---------- Book grid ---------- */
 .books-band{padding-top:20px}
@@ -178,7 +178,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1
 }
 .quote-band figcaption{margin-top:34px}
 .quote-band figcaption .who{font-family:var(--serif);font-size:1.15rem;color:var(--ink);display:block}
-.quote-band figcaption .role{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.quote-band figcaption .role{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-text);font-weight:500}
 .creed-band{background:var(--black);text-align:center}
 .creed-in{max-width:620px;margin:0 auto}
 .creed-in .eyebrow{display:block;margin-bottom:44px}
