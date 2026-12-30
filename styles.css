@@ -2,13 +2,13 @@
    Interface language adapted from the MaShakara design study,
    2026-10-19: dark warm luxury, Didone serif display, pill CTAs,
    frameless editorial imagery, air as a design material.
-   House invariants kept: Open Tablet lockups, house gold #C9A227. */
+   House invariants kept: Open Tablet lockups, house gold #C19A3D. */
 
 :root{
   --ink:#171110;
   --ink-2:#1d1512;
   --black:#0f0b09;
-  --gold:#C9A227;
+  --gold:#C19A3D;
   --gold-soft:#d9bc55;
   --paper:#fdfbf7;
   --cream:#faf5ea;
