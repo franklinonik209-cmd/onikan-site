@@ -45,53 +45,82 @@
   })();
 </script>
 <!-- End Matomo Code -->
+
+<style>
+/* AMT v2 revenue surfaces, 2026-12-30. House gold #C19A3D. Scoped to .amt. */
+:root{--navy:#14213C;--navy2:#0A1220;--gold:#C19A3D;--gold2:#E3C57C;--cream:#FAF5EA;--ink:#141A28;--mut:#5C6474;--line:rgba(20,33,60,.12)}
+.amt nav.bar{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:rgba(10,18,32,.94);color:var(--cream)}
+.amt nav.bar .in{max-width:1200px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.amt .brand{overflow:hidden;text-overflow:ellipsis;font-family:'Noto Serif',Georgia,serif;font-size:17px;letter-spacing:.22em;white-space:nowrap}.brand b{color:var(--gold2);font-weight:600}
+.amt nav.bar .links{display:flex;gap:34px;font-size:12.5px;letter-spacing:.08em;color:rgba(250,245,234,.82)}
+.amt nav.bar a{color:inherit;text-decoration:none}nav.bar a:hover{color:#fff}
+.amt .pill{display:inline-block;border-radius:980px;padding:13px 28px;font-size:14px;font-weight:600;letter-spacing:.01em;text-decoration:none;background:linear-gradient(180deg,#D8B45E,var(--gold));color:#1A1405;box-shadow:0 10px 30px rgba(193,154,61,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.amt .pill.ghost{background:transparent;color:var(--cream);border:1px solid rgba(250,245,234,.45);box-shadow:none;margin-left:12px}
+.amt .pill.small{padding:8px 18px;font-size:12.5px}
+.amt .hero{position:relative;background:var(--navy2);color:var(--cream);overflow:hidden}
+.amt .hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+.amt .hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,32,.96) 0%,rgba(10,18,32,.82) 46%,rgba(20,33,60,.25) 78%,rgba(20,33,60,.45) 100%),linear-gradient(0deg,rgba(10,18,32,.9),transparent 45%)}
+.amt .hero .grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.amt .hero .in{position:relative;max-width:1200px;margin:0 auto;padding:110px 28px 120px;min-height:640px;display:flex;flex-direction:column;justify-content:center}
+.amt .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.36em;text-transform:uppercase;color:var(--gold2)}
+.amt .eyebrow:after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:18px}
+.amt h1{font-family:'Noto Serif',Georgia,serif;font-weight:500;font-size:clamp(52px,7.2vw,96px);line-height:1.02;letter-spacing:-.015em;margin-top:30px;max-width:11em}
+.amt h1 em,.amt h2 em{color:var(--gold2);font-style:italic;font-weight:400}
+.amt .lede{font-family:'Noto Serif',Georgia,serif;font-size:clamp(18px,2vw,22px);line-height:1.6;color:rgba(250,245,234,.88);margin:32px 0 42px;max-width:36em}
+.amt section{padding:110px 0}.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.amt h2{font-family:'Noto Serif',Georgia,serif;font-weight:500;font-size:clamp(38px,4.6vw,60px);line-height:1.08;letter-spacing:-.01em;margin-top:26px}
+.amt h2 em{color:var(--gold)}
+.amt .sub{font-size:18px;line-height:1.65;color:var(--mut);margin-top:24px;max-width:44em}
+.amt .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.amt .tile{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(20,33,60,.10);border:1px solid var(--line)}
+.amt .tile img{width:100%;height:260px;object-fit:cover;display:block}
+.amt .tile .tx{padding:34px 34px 40px}.tile h3{font-family:'Noto Serif',Georgia,serif;font-weight:500;font-size:27px;margin-bottom:12px}
+.amt .tile p{color:var(--mut);line-height:1.65;font-size:15.5px}
+.amt .ledger{margin-top:64px;border-top:1px solid var(--line)}
+.amt .ledger .row{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:36px;padding:36px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.amt .ledger .num{font-family:'Noto Serif',Georgia,serif;font-style:italic;color:var(--gold);font-size:22px}
+.amt .ledger h3{font-family:'Noto Serif',Georgia,serif;font-weight:500;font-size:28px}
+.amt .ledger p{color:var(--mut);line-height:1.65}
+.amt .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;align-items:stretch}
+.amt .price{background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 38px;box-shadow:0 24px 60px rgba(20,33,60,.08)}
+.amt .price.featured{background:linear-gradient(165deg,#1D2E52,var(--navy) 55%,var(--navy2));color:var(--cream);border-color:rgba(193,154,61,.55);box-shadow:0 34px 80px rgba(20,33,60,.35)}
+.amt .price .tier{font-size:11.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.amt .price .amt{font-family:'Noto Serif',Georgia,serif;font-size:58px;line-height:1;margin:22px 0 6px}
+.amt .price .per{font-size:14px;color:var(--mut);margin-bottom:22px}.price.featured .per{color:rgba(250,245,234,.72)}
+.amt .price p{line-height:1.65;color:var(--mut);font-size:15.5px}.price.featured p{color:rgba(250,245,234,.85)}
+.amt .flag{margin-top:26px;font-size:13px;line-height:1.6;border:1px dashed rgba(193,154,61,.7);border-radius:12px;padding:14px 16px;color:#7A5E14;background:#FFF8E6}
+.amt .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.amt .stat{border-top:2px solid var(--gold);padding-top:28px}
+.amt .stat .big{font-family:'Noto Serif',Georgia,serif;font-size:64px;line-height:1}
+.amt .stat p{color:var(--mut);line-height:1.6;margin-top:14px}
+.amt footer{background:var(--navy2);color:rgba(250,245,234,.6);padding:52px 0;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase}
+@media(max-width:860px){.amt .brand{font-size:13px;letter-spacing:.14em}.amt nav.bar .links{display:none}.amt .hero .in{padding:72px 24px 84px;min-height:0}.amt .tiles,.amt .prices,.amt .stats{grid-template-columns:1fr}.amt .ledger .row{grid-template-columns:1fr;gap:10px}.amt section{padding:72px 0}.amt .pill.ghost{margin:14px 0 0}.amt .hero .scrim{background:linear-gradient(0deg,rgba(10,18,32,.96) 20%,rgba(10,18,32,.55) 70%,rgba(10,18,32,.35))}}
+.amt nav.bar .brand a{color:inherit;text-decoration:none}
+.amt{text-align:left}
+.amt .hero{color:var(--cream);text-align:left;padding:0}
+.amt h1{color:var(--cream)}
+.amt .hero .lede{margin:32px 0 42px;text-align:left;color:rgba(250,245,234,.88)}
+.amt .eyebrow{text-align:left}
+</style>
 </head>
-<body class="has-bar band-page">
+<body>
 <a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="site-header">
-  <div class="wrap header-in">
-    <a class="brand" href="index.html" aria-label="Onikan Global Solutions LLC, home">
-      <img class="brand-dark" src="assets/img/brand/logo-horizontal.webp" width="624" height="245" decoding="async" alt="Onikan Global Solutions LLC">
-      <img class="brand-light" src="assets/img/brand/logo-mono-white.webp" width="624" height="245" alt="" aria-hidden="true" decoding="async">
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="main-nav" id="main-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="books.html">Books</a>
-      <a href="https://onikan-global.printify.me/" target="_blank" rel="noopener">Merch</a>
-      <a href="https://payhip.com/TabletsTruth" target="_blank" rel="noopener">Workbooks</a>
-      <a href="https://www.youtube.com/@tabletsandtruthofficial" target="_blank" rel="noopener">Channels</a>
-      <a href="reading-room.html">Reading Room</a>
-      <a href="apps.html">Apps &amp; Software</a>
-      <a href="services.html" aria-current="page">Services</a>
-      <a href="ownvoice.html">OwnVoice</a>
-      <div class="nav-group">
-        <button class="nav-group-toggle" type="button" aria-haspopup="true" aria-expanded="false">Products</button>
-        <div class="nav-group-menu">
-          <a href="keysweep.html">KeySweep™</a>
-          <a href="sentinel.html">Sentinel</a>
-          <a href="state-of-the-scam.html">State of the Scam</a>
-          <a href="nairaapi.html">NairaAPI</a>
-        </div>
-      </div>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
 <main id="main">
-  <div class="page-band">
-    <picture class="band-media" aria-hidden="true"><source type="image/webp" srcset="assets/img/reading-room/ep16/ziggurat-ur-480.webp 480w, assets/img/reading-room/ep16/ziggurat-ur.webp 1080w" sizes="100vw"><img src="assets/img/reading-room/ep16/ziggurat-ur.jpg" srcset="assets/img/reading-room/ep16/ziggurat-ur-480.jpg 480w, assets/img/reading-room/ep16/ziggurat-ur.jpg 1080w" sizes="100vw" alt="" width="1080" height="471" fetchpriority="high" decoding="async"></picture>
-    <div class="wrap band-in">
-      <p class="band-crumb"><a href="index.html">Home</a> <span class="sep" aria-hidden="true">&rarr;</span> <span>Services</span></p>
-      <h1>Services</h1>
-    </div>
-    <p class="band-credit">Public domain.</p>
-  </div>
-
-  <section class="section wrap" aria-labelledby="website-launch-h">
+<div class="amt">
+<nav class="bar"><div class="in"><div class="brand"><a href="index.html" aria-label="Onikan Global Solutions LLC, home">ONIKAN <b>GLOBAL</b></a></div><div class="links"><a href="books.html">Books</a><a href="apps.html">Apps</a><a href="services.html" aria-current="page">Services</a><a href="about.html">About</a></div><a class="pill small" href="contact.html">Contact</a></div></nav>
+<header class="hero"><img class="scene" src="assets/img/front-desk/front-desk.jpg" alt=""><div class="scrim"></div><div class="grain"></div>
+<div class="in"><p class="eyebrow">Services for clients</p><h1>Work you own outright, <em>priced in writing.</em></h1><p class="lede">Fixed-fee websites on your own domain, care plans, and research and consulting. Delivered remotely, on your own accounts.</p><div id="cta"><a class="pill" href="private-front-desk.html">The flagship</a></div></div></header><section id="flagship"><div class="wrap"><p class="eyebrow" style="color:var(--gold)">The flagship</p>
+<h2>Onikan Private Front Desk™</h2>
+<p class="sub">Our white-glove AI reception service for premium practices. Founding cohort: $7,500 installation and $999 per month. Standard: $15,000 and $1,499 per month.</p>
+<div class="tiles">
+<div class="tile"><div class="tx"><h3>Website Launch — $999 one-time</h3><p>A real website, on your own domain, that you own outright. Fixed fee, delivery date in writing, no monthly builder rent. Five pages, built for you.</p></div></div>
+<div class="tile"><div class="tx"><h3>Author Website Launch — $999 one-time</h3><p>A proper home on the web for you and your books, on your own domain, that you own outright.</p></div></div>
+<div class="tile"><div class="tx"><h3>Care plans &amp; consulting</h3><p>Care plans from $49 per month, research, due diligence, and business consulting for clients anywhere in the world.</p></div></div>
+</div>
+<p class="sub" style="margin-top:56px">Your domain name is registered in your name, in your account, at a registrar you control. It is never registered to us and never marked up.</p>
+</div></section>
+</div>
+<section class="section wrap" aria-labelledby="website-launch-h">
     <p class="kicker">Web services</p>
     <h2 id="website-launch-h">Website Launch: $999 one-time</h2>
     <p><strong>A real website, on your own domain, that you own outright. Fixed fee, delivery date in writing, no monthly builder rent.</strong></p>
@@ -114,8 +143,7 @@
     <p>The free email plan includes up to 5 mailboxes with 5 GB of storage each, used through a web browser. If you want email inside Outlook or a phone mail app, or more storage, paid plans exist (Zoho Mail Lite, or Google Workspace at $7 per user per month). You pay the provider directly if you choose one. We will show you both options with the real prices before you decide.</p>
     <p><a class="btn" href="https://payhip.com/b/ZAWnb" target="_blank" rel="noopener">Pay the deposit: $499.50</a></p>
   </section>
-
-  <section class="section wrap" aria-labelledby="author-website-launch-h">
+<section class="section wrap" aria-labelledby="author-website-launch-h">
     <p class="kicker">For authors</p>
     <h2 id="author-website-launch-h">Author Website Launch: $999 one-time</h2>
     <p><strong>A proper home on the web for you and your books, on your own domain, that you own outright. Fixed fee, delivery date in writing, no monthly builder rent.</strong></p>
@@ -136,8 +164,7 @@
     <p>Hosting and email work exactly as described under Website Launch above: your site sits on a major provider's free tier for static websites, with the published size and traffic limits stated there, and the free email plan terms are the same. Fifty percent is due to start, the balance at launch, and your delivery date is confirmed in writing before we begin. This package covers author websites. It does not include online stores or payment processing; your books sell through your existing store links, and the care plans below apply to an author site exactly as they do to a business site.</p>
     <p><a class="btn" href="https://payhip.com/b/zJbqh" target="_blank" rel="noopener">Pay the deposit: $499.50</a></p>
   </section>
-
-  <section class="section wrap" aria-labelledby="care-plans-h">
+<section class="section wrap" aria-labelledby="care-plans-h">
     <p class="kicker">Ongoing care</p>
     <h2 id="care-plans-h">Care plans (optional, month to month, cancel anytime)</h2>
     <h3>Care: $49 per month</h3>
@@ -158,8 +185,7 @@
     <p><a class="btn ghost" href="https://payhip.com/b/OuJQd" target="_blank" rel="noopener">Start Care Plus: $119 per month</a></p>
     <p>Care plans are month to month. Cancel anytime and everything stays yours: the domain, the site, the email, and the Google profile are in your accounts from day one.</p>
   </section>
-
-  <section class="band-navy pipe-band" aria-labelledby="how-it-works-h">
+<section class="band-navy pipe-band" aria-labelledby="how-it-works-h">
     <div class="wrap section">
       <h2 id="how-it-works-h">How it works</h2>
       <ol class="ship-steps">
@@ -172,8 +198,7 @@
       <p style="margin-top:2.75rem;">Typical turnaround is 10 to 14 days from receipt of your content and photos.</p>
     </div>
   </section>
-
-  <section class="section wrap" aria-labelledby="not-included-h">
+<section class="section wrap" aria-labelledby="not-included-h">
     <p class="kicker">Scope</p>
     <h2 id="not-included-h">What is not included, on purpose</h2>
     <p>Online stores and payment processing, logo and brand design, photography, and writing your full website copy from scratch (we polish and structure the words you provide; full copywriting is quoted separately). If your project needs those first, you will be told plainly before you spend anything.</p>
@@ -182,8 +207,7 @@
     <h2 id="your-rights-h">Your rights</h2>
     <p>You own your domain, your website, your email accounts, and your Google profile. We are a service provider, never an owner. If you ever leave, everything goes with you, and the handover document already lists where it all lives.</p>
   </section>
-
-  <section class="section wrap" aria-labelledby="ghost-narrator-h">
+<section class="section wrap" aria-labelledby="ghost-narrator-h">
     <p class="kicker">Audiobook production</p>
     <h2 id="ghost-narrator-h">Ghost Narrator: your audiobook, produced for you, owned by you.</h2>
     <p>Ghost Narrator is the done-for-you alternative from Onikan Global Solutions. Send us your manuscript. We narrate it, check every name and term with you, master it to audiobook standard, and deliver finished files that are yours outright. Not rented. Not locked to one store. Yours.</p>
@@ -192,52 +216,47 @@
     <p>Ghost Narrator is a production service of Onikan Global Solutions LLC. Write to us at <a href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a> and tell us about your book.</p>
     <p><a class="btn ghost" href="ghost-narrator.html">Ghost Narrator</a></p>
   </section>
-
-  
-  <section class="section wrap" aria-labelledby="ownvoice-studio-h">
+<section class="section wrap" aria-labelledby="ownvoice-studio-h">
     <p class="kicker">The studio</p>
     <h2 id="ownvoice-studio-h">OwnVoice Studio: the studio behind Ghost Narrator</h2>
     <p>OwnVoice Studio is the audiobook studio of Onikan Global Solutions LLC. It turns a finished manuscript into a finished audiobook narrated in the author&rsquo;s own cloned voice: consent first, a pronunciation review loop with the author, and finished masters owned outright by the author. The narration is digitally produced and disclosed as such, plainly, on every master.</p>
     <p>The studio works two ways. Ghost Narrator, above, is the done-for-you service, open now. The OwnVoice Studio app puts the same studio in the author&rsquo;s own hands; it is in private TestFlight testing now, and its public launch follows on the App Store and Google Play.</p>
     <p><a class="btn ghost" href="ownvoice.html">OwnVoice Studio</a> <a class="btn ghost" href="https://ownvoice.tech">ownvoice.tech</a></p>
   </section>
-
-  <section class="section wrap" aria-labelledby="secure-setup-h">
+<section class="section wrap" aria-labelledby="secure-setup-h">
     <p class="kicker">Computer security</p>
     <h2 id="secure-setup-h">Secure Setup: your computer&rsquo;s protection, switched on and proven.</h2>
     <p>Your computer already has strong protection built in. Most of it is switched off. Secure Setup is our one-time hardening service for Windows PCs and Macs: we switch on and correctly configure the protections your computer already carries, add scam and fake site blocking, set up safe public Wi-Fi habits, and hand you a written before and after report as proof.</p>
     <p><strong>One flat price, no subscription required.</strong> $79 for one computer; $149 covers up to three computers in your home. An optional Care Plan, $9 per month or $90 per year per household, keeps it checked and current. You are present for the whole session and type every password yourself; we never hold your passwords or your recovery keys.</p>
     <p><a class="btn ghost" href="secure-setup.html">Secure Setup</a></p>
   </section>
-
-  <section class="section wrap" aria-labelledby="resolution-desk-h">
+<section class="section wrap" aria-labelledby="resolution-desk-h">
     <p class="kicker">Outbound calls for law firms</p>
     <h2 id="resolution-desk-h">Resolution Desk: the outbound calls your firm cannot bill for, resolved.</h2>
     <p>Every firm has the list: the insurer who has not answered, the records department sitting on a file, the clerk&rsquo;s office, the client who needs confirming. The Resolution Desk works that list for you. You send a short brief with hard limits, we make the call and work the hold, and you receive the full transcript, the outcome, and the next step. Our caller opens every call by disclosing it is an AI assistant calling on your firm&rsquo;s behalf, and it never gives legal advice.</p>
     <p><strong>Priced per result, never per minute.</strong> $39 per resolved task, and a task that ends with no resolution and no named next step is not billed. A Desk Plan covers 10 resolved tasks a month for $299. Your first resolved task is free.</p>
     <p><a class="btn ghost" href="resolution-desk.html">Resolution Desk</a></p>
   </section>
-  <section class="section wrap" aria-labelledby="private-front-desk-h">
+<section class="section wrap" aria-labelledby="private-front-desk-h">
     <p class="kicker">AI reception for premium practices</p>
     <h2 id="private-front-desk-h">Onikan Private Front Desk™: every inquiry answered in seconds, in your voice.</h2>
     <p>At a premium practice, one missed inquiry is a lost case. Private Front Desk is a white-glove AI reception service for cosmetic, implant, and aesthetic practices: instant inquiry response, after-hours private intake, consultation reminders and recovery, a reputation engine, and a follow-up sequence, tuned to the practice&rsquo;s voice, run on the practice&rsquo;s own number and accounts.</p>
     <p><strong>Founding cohort (first three practices): $7,500 installation and $999 per month. Standard: $15,000 and $1,499 per month.</strong> A maximum of two practices are onboarded per month, and nothing goes live before the practice approves the exact words.</p>
     <p><a class="btn ghost" href="private-front-desk.html">Onikan Private Front Desk</a></p>
   </section>
-  <section class="section wrap" aria-labelledby="amplify-h">
+<section class="section wrap" aria-labelledby="amplify-h">
     <p class="kicker">Marketing</p>
     <h2 id="amplify-h">Onikan Amplify: book launches and author marketing, run by a working studio.</h2>
     <p>Amplify is the marketing service line of Onikan Global Solutions LLC, built from the machinery that markets our own books, channels, and software every week. A fixed-price Book Launch Campaign at $2,900, an Author Platform Retainer at $1,750 per month, and a Launch + Platform bundle at $7,500. Its Agentic Video Studio makes launch films and video ads at $1,900 per film, or four films a month on a $2,900 monthly retainer. Fixed prices, in writing, and nothing public runs under your name without your approval of the exact words.</p>
     <p><a class="btn ghost" href="amplify.html">Onikan Amplify</a></p>
   </section>
-  <section class="section wrap" aria-labelledby="aeo-h">
+<section class="section wrap" aria-labelledby="aeo-h">
     <p class="kicker">AI visibility (AEO)</p>
     <h2 id="aeo-h">AI Visibility: be the business the AI assistants recommend.</h2>
     <p>Customers now ask ChatGPT and the other assistants who to hire, and the answer is a short list of names. Our AI Visibility line starts with a free audit: 25 questions your buyers actually ask, run across the major assistants, scored for whether you are named or your competitors are. The fix is the AEO Foundation at $1,900 fixed, kept current by the AI Visibility Retainer at $1,250 per month, or both together at $5,200. The audit is free, it is written, and it is yours whether or not we ever work together.</p>
     <p><a class="btn ghost" href="aeo.html">AI Visibility (AEO)</a></p>
   </section>
-
-  <section class="band-navy cta-band" aria-label="Proof">
+<section class="band-navy cta-band" aria-label="Proof">
     <div class="wrap section center">
       <p><strong>Proof:</strong> The portfolio is our own front door. onikanglobal.com was designed, built, and launched in-house with this exact process: our domain, our email, our pages.</p>
       <p><a class="btn light" href="mailto:contact@onikanglobal.com">contact@onikanglobal.com</a></p>
@@ -245,7 +264,6 @@
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="wrap footer-in">
     <img src="assets/img/brand/logo-mono-white.webp" width="624" height="245" loading="lazy" decoding="async" alt="Onikan Global Solutions LLC">
@@ -280,12 +298,6 @@
     <p class="fine">&copy; <span data-year>2026</span> Onikan Global Solutions LLC. All rights reserved.</p>
   </div>
 </footer>
-
-<nav class="mobile-bar" aria-label="Quick actions">
-  <a href="books.html">Browse the books</a>
-  <a href="mailto:contact@onikanglobal.com">Write to us</a>
-</nav>
-
 <script src="js/main.js"></script>
 </body>
 </html>
