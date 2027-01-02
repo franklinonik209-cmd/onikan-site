@@ -103,7 +103,7 @@
   <section class="section wrap">
     <div class="section-head page-intro">
       <p>FranksLifeFix is made by Onikan Global Solutions LLC. Contact: contact@onikanglobal.com. This policy describes what the FranksLifeFix app does with your information.</p>
-      <p>Effective December 29, 2026.</p>
+      <p>Effective January 2, 2027.</p>
     </div>
 
 
@@ -126,10 +126,10 @@ progress, and you can set local reminders on a task.</p>
   processing, and backend logs carry request method, path,
   status, and metadata only, never problem text. To produce an
   explanation, important details, verification questions, next
-  steps, and a response draft, the text is processed by the
-  configured provider; the only real provider implemented is
-  Google Gemini, and the app names Google Gemini in Problem Entry
-  and Help before you send. Do not paste passwords, full payment
+  steps, and a response draft, the text is processed by
+  Cloudflare Workers AI, running Meta's Llama 3.1 8B Instruct
+  model, and the app names Cloudflare Workers AI before you
+  send. Do not paste passwords, full payment
   card numbers, Social Security numbers, or other sensitive
   information the app does not need; the app warns you about this
   before you send.</li>
@@ -150,13 +150,10 @@ progress, and you can set local reminders on a task.</p>
   in the <a href="frankslifefix-terms.html">terms of use</a>.</li>
 </ul>
 <h2>Current status, stated plainly</h2>
-<p>The backend pieces above are implemented, but no production
-backend has been deployed yet: the production store (Google Cloud
-Firestore) has never been deployed, no production AI provider is
-configured, and the backend's default is a built-in mock provider
-that processes text on the server only. When a production service
-is activated, this policy will be updated first, before that
-activation ships.</p>
+<p>The production backend runs on Cloudflare Workers, and
+analysis is processed by Cloudflare Workers AI running Meta's
+Llama 3.1 8B Instruct model. Your text is never sold and never
+used for advertising.</p>
 <h2>How we use information</h2>
 <p>To provide the plan, tasks, reminders, settings, and account
 features; to protect the service with ownership checks (you can
@@ -172,8 +169,8 @@ rights and safety:</p>
 <li>Firebase Authentication, for sign-in.</li>
 <li>Google Cloud Firestore, the implemented production store (not
   yet deployed).</li>
-<li>Google Gemini, only when enabled on the server (not configured
-  for production).</li>
+<li>Cloudflare Workers AI (Meta Llama 3.1 8B Instruct), to
+  process the problem text you submit for analysis.</li>
 <li>The app stores, for distribution.</li>
 </ul>
 <p>We do not share personal information for third-party
