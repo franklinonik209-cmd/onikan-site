@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy Policy - FranksLifeFix™ | Onikan Global Solutions™ LLC</title>
-<meta name="description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (account, problem text sent for analysis, saved tasks, two settings), how it is used, and how to delete it.">
+<meta name="description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (a device-generated guest ID, problem text sent for analysis, saved tasks, settings, and monthly usage count), how it is used, and how to delete it.">
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/brand/favicon-16.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Onikan Global Solutions LLC">
 <meta property="og:title" content="Privacy Policy - FranksLifeFix | Onikan Global Solutions LLC">
-<meta property="og:description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (account, problem text sent for analysis, saved tasks, two settings), how it is used, and how to delete it.">
+<meta property="og:description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (a device-generated guest ID, problem text sent for analysis, saved tasks, settings, and monthly usage count), how it is used, and how to delete it.">
 <meta property="og:url" content="https://onikanglobal.com/frankslifefix-privacy.html">
 <meta property="og:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Onikan Global Solutions LLC: The record, made accessible.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy - FranksLifeFix | Onikan Global Solutions LLC">
-<meta name="twitter:description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (account, problem text sent for analysis, saved tasks, two settings), how it is used, and how to delete it.">
+<meta name="twitter:description" content="Privacy policy for FranksLifeFix from Onikan Global Solutions LLC: what the problem-solving app collects (a device-generated guest ID, problem text sent for analysis, saved tasks, settings, and monthly usage count), how it is used, and how to delete it.">
 <meta name="twitter:image" content="https://onikanglobal.com/assets/img/brand/og-share.jpg">
 <script type="application/ld+json">
 {
@@ -114,11 +114,14 @@ a structured step-by-step plan broken into tasks, you track your
 progress, and you can set local reminders on a task.</p>
 <h2>Information you provide</h2>
 <ul>
-<li><strong>Account information.</strong> Sign-in is email and
-  password, handled by Firebase Authentication. Your user record
-  is a profile shell of your email address and account creation
-  date, tied to your Firebase user ID. We never see or store your
-  password in readable form.</li>
+<li><strong>Guest ID, no account.</strong> FranksLifeFix does not
+  ask you to create an account, and it does not collect your name,
+  email address, or a password. When the app first needs the
+  backend, it generates a random guest ID on your device and keeps
+  it in the device's secure storage. That ID is sent with backend
+  requests so your saved tasks, settings, and monthly analysis
+  usage stay scoped to your device. It is not used for advertising
+  or tracking across apps or websites.</li>
 <li><strong>Problem and paperwork text.</strong> When you use the
   problem helper, you type or paste text and choose a response
   tone. That text is sent to our backend for analysis. The
@@ -133,32 +136,42 @@ progress, and you can set local reminders on a task.</p>
   card numbers, Social Security numbers, or other sensitive
   information the app does not need; the app warns you about this
   before you send.</li>
-<li><strong>Saved tasks.</strong> The backend store keeps the tasks
-  you save: title, category, summary, response draft, status,
-  checklist steps, notes, reminder time, archived state, and
-  creation and update times.</li>
-<li><strong>Settings.</strong> Exactly two fields are stored: your
-  default response tone, and whether reminders are on.</li>
+<li><strong>Saved tasks.</strong> Tasks you save are stored in a
+  Cloudflare Durable Object scoped to your guest ID: title,
+  category, summary, response draft, status, checklist steps,
+  notes, reminder time, archived state, and creation and update
+  times.</li>
+<li><strong>Settings and usage.</strong> The same guest-scoped
+  Durable Object stores your settings (default response tone,
+  whether reminders are on, and appearance choice) and a monthly
+  count of analyses used, with recent attempt times used only for
+  rate limiting. For abuse prevention, the backend also keeps
+  rate-limit counters keyed by a one-way hash of the requesting IP
+  address, never the address itself in that counter.</li>
 <li><strong>Subscription information.</strong> FranksLifeFix
   offers an optional Premium subscription sold through the App
   Store (Premium Monthly and Premium Yearly). Apple processes
   the payment; we never see or store your payment-card details.
   The app receives your subscription status from the App Store
-  so it can apply Premium, and the backend can hold an
-  entitlement record (plan, status, provider, update time)
-  writable only by trusted server code. Subscription terms are
+  so it can apply Premium on your device. The backend holds no
+  subscription entitlement record for your guest ID. Subscription
+  terms are
   in the <a href="frankslifefix-terms.html">terms of use</a>.</li>
 </ul>
 <h2>Current status, stated plainly</h2>
-<p>The production backend runs on Cloudflare Workers, and
-analysis is processed by Cloudflare Workers AI running Meta's
-Llama 3.1 8B Instruct model. Your text is never sold and never
-used for advertising.</p>
+<p>The production backend runs on Cloudflare Workers. Saved
+tasks, settings, and usage counts live in a Cloudflare Durable
+Object scoped to your device-generated guest ID. There is no
+sign-in account and no email or password on file. Analysis is
+processed by Cloudflare Workers AI running Meta's Llama 3.1 8B
+Instruct model. Your text is never sold and never used for
+advertising.</p>
 <h2>How we use information</h2>
-<p>To provide the plan, tasks, reminders, settings, and account
-features; to protect the service with ownership checks (you can
-access only your own tasks, settings, and records), rate limits,
-and request limits; and to maintain the service. We do not sell
+<p>To provide the plan, tasks, reminders, and settings; to keep
+each guest's records separate (requests carrying your guest ID can
+access only that guest's tasks and settings), enforce rate limits
+and the monthly free-analysis allowance, and maintain the
+service. We do not sell
 personal information. The current build has no advertising
 identifiers, no analytics SDKs, and no tracking; its on-device
 error log is in memory only and transmits nothing.</p>
@@ -166,9 +179,9 @@ error log is in memory only and transmits nothing.</p>
 <p>Only as needed to run the service, comply with law, or protect
 rights and safety:</p>
 <ul>
-<li>Firebase Authentication, for sign-in.</li>
-<li>Google Cloud Firestore, the implemented production store (not
-  yet deployed).</li>
+<li>Cloudflare, which hosts the backend Worker and the
+  guest-scoped Durable Object that stores saved tasks, settings,
+  and usage counts.</li>
 <li>Cloudflare Workers AI (Meta Llama 3.1 8B Instruct), to
   process the problem text you submit for analysis.</li>
 <li>The app stores, for distribution.</li>
@@ -181,7 +194,8 @@ device. The notification title is "FranksLifeFix reminder" and
 the body is the task title you set. Reminder content does not
 leave the device for a push service.</p>
 <h2>Security</h2>
-<p>AI keys live server-side only, never in the app. Production
+<p>No AI provider key is stored in the app; analysis runs through
+the backend's Cloudflare Workers AI binding. Production
 traffic must be HTTPS only, and release builds refuse to start
 with a non-HTTPS API address. No system is perfectly secure; if
 we learn of a breach affecting your data, we will notify you as
@@ -189,14 +203,14 @@ the law requires.</p>
 <h2>Retention and deletion</h2>
 <p>Problem text submitted for analysis is not stored by the
 analysis endpoint after processing. Saved tasks, settings, and
-the user record are kept until you edit or delete them, or delete
-your account. You can edit or delete individual saved tasks in
-the app. Full account deletion is implemented in the app:
-Settings, Account, Delete account deletes your sign-in identity
-and, in the same request, every saved task, your settings, and
-your user record. Deletion takes effect immediately when the
-request succeeds; if a step fails, the app says so and nothing is
-reported deleted. For help, contact contact@onikanglobal.com.</p>
+the monthly usage count in your guest-scoped Durable Object are
+kept until they are deleted. You can edit or delete individual
+saved tasks in the app at any time. Because there is no account,
+email address, or password on file, we cannot look up a guest
+record from your name or email alone; for help with deletion,
+contact contact@onikanglobal.com from the device that uses the
+app and we will tell you exactly what we can and cannot locate.
+Deleting the app removes the guest ID from your device.</p>
 <h2>Advice limits</h2>
 <p>FranksLifeFix provides organization, general explanations, and
 draft writing help. It does not provide legal, financial,
@@ -206,8 +220,8 @@ professional.</p>
 <h2>Children</h2>
 <p>FranksLifeFix is a general problem-solving tool, not a
 children's app. It does not knowingly collect information from
-children under 13. If you believe a child has created an account,
-contact contact@onikanglobal.com and we will delete it.</p>
+children under 13. If you believe a child has used the app and
+saved information in it, contact contact@onikanglobal.com.</p>
 <h2>Changes to this policy</h2>
 <p>We will update this policy when data practices change, before
 or with the release that introduces the change, with a new
